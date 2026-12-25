@@ -1,0 +1,1423 @@
+[
+  {
+    "id": "1900000000000013791",
+    "url": "https://x.com/maya_systems/status/1900000000000013791",
+    "created_at": "2026-11-18T14:22:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "maya_systems",
+      "name": "Maya Lin",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EML%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Why Chrome MV3 content scripts with \"world\": \"MAIN\" beat userscripts on strict-CSP sites (like X):\n\n1. Userscript managers inject <script> tags into the page DOM — strict Content-Security-Policy nonce rules immediately block execution.\n2. MV3's static \"world\": \"MAIN\" runs natively through Chromium's script loader before document_start, completely immune to page CSP.\n3. Pair it with an \"ISOLATED\" bridge validating event.origin + forwarding parsed payloads to the extension service worker's IndexedDB.\n\nResult: zero extra API calls, zero rate-limit risk, zero telemetry, and a codebase small enough to audit in 5 minutes.",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [
+      {
+        "url": "https://developer.chrome.com/docs/extensions/reference/manifest/content-scripts",
+        "domain": "developer.chrome.com",
+        "display": "developer.chrome.com/docs/extensions/reference/manifest/content-scripts"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2840,
+      "retweets": 398,
+      "replies": 170,
+      "bookmarks": 1920,
+      "views": 194000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 1
+  },
+  {
+    "id": "1900000000000027582",
+    "url": "https://x.com/elena_agents/status/1900000000000027582",
+    "created_at": "2026-11-10T18:05:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "elena_agents",
+      "name": "Elena Vance",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%237c3aed%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EEV%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Stop treating MCP servers like REST wrappers. Here is the 4-rule mental model that cut our agent tool errors by 70%:\n\n• Return structured next-step hints inside tool errors instead of stack traces\n• Keep tool counts small — prefer 1 composable search tool over 15 narrow endpoints\n• Separate read-only discovery from mutating actions with explicit confirmation gates\n• Log real eval transcripts and grade failure modes weekly\n\nFull repo with reference schemas and eval harness:",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/example-oss/mcp-agent-evals",
+        "domain": "github.com",
+        "display": "github.com/example-oss/mcp-agent-evals"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 4120,
+      "retweets": 577,
+      "replies": 247,
+      "bookmarks": 3410,
+      "views": 318000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 2
+  },
+  {
+    "id": "1900000000000041373",
+    "url": "https://x.com/rafael_arch/status/1900000000000041373",
+    "created_at": "2026-10-29T12:40:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "rafael_arch",
+      "name": "Rafael Nogueira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23059669%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ERN%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "🧵 Thread: por que migramos nosso app local-first de localStorage pra IndexedDB sem adicionar nenhuma dependência:\n\n1/5 localStorage trava a main thread de forma síncrona e bate no teto de 5 MB rapidinho quando você guarda texto longo.\n2/5 IndexedDB é assíncrono, aguenta centenas de MB e funciona dentro de Service Workers no Manifest V3.\n3/5 Um wrapper limpo de ~150 linhas com Promise + transação única resolve 95% dos casos sem puxar 40 KB de abstração.\n\nCódigo completo de referência no GitHub:",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/example-oss/tiny-idb-wrapper",
+        "domain": "github.com",
+        "display": "github.com/example-oss/tiny-idb-wrapper"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1690,
+      "retweets": 237,
+      "replies": 101,
+      "bookmarks": 1180,
+      "views": 112000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 3
+  },
+  {
+    "id": "1900000000000055164",
+    "url": "https://x.com/kaito_ui/status/1900000000000055164",
+    "created_at": "2026-10-21T09:15:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "kaito_ui",
+      "name": "Kaito Sato",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23db2777%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EKS%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "CSS trick I use in every dark-mode dashboard now: stop using pure #000 backgrounds and harsh 1px white borders.\n\nUse layered slate surfaces (#0b0d12 → #12151e → #141822) with rgba(255,255,255,0.08) hairlines and #60a5fa soft accents. Instant readability jump with zero visual noise.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://codepen.io/example/pen/dark-surface-tokens",
+        "domain": "codepen.io",
+        "display": "codepen.io/example/pen/dark-surface-tokens"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 5300,
+      "retweets": 742,
+      "replies": 318,
+      "bookmarks": 4210,
+      "views": 410000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 4
+  },
+  {
+    "id": "1900000000000068955",
+    "url": "https://x.com/henrique_ai/status/1900000000000068955",
+    "created_at": "2026-10-14T21:12:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "henrique_ai",
+      "name": "Henrique Costa",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%234f46e5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EHC%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Prompt de revisão de arquitetura que uso antes de abrir qualquer PR importante:\n\n\"Atue como um Staff Engineer fazendo code review rigoroso. Ignore estilo e foque apenas em: (1) invariantes quebrados em concorrência, (2) vazamento de dados/segredos, (3) superfícies de XSS ou injeção e (4) casos de borda que só aparecem com 10x mais volume.\"\n\nCopie e cole no seu agente de código — pega bugs reais que linter nenhum vê.",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2150,
+      "retweets": 301,
+      "replies": 129,
+      "bookmarks": 2890,
+      "views": 175000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 5
+  },
+  {
+    "id": "1900000000000082746",
+    "url": "https://x.com/clara_db/status/1900000000000082746",
+    "created_at": "2026-09-28T16:50:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "clara_db",
+      "name": "Clara Mendez",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230284c7%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ECM%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "PostgreSQL indexing cheatsheet I wish I had 5 years ago:\n\n• B-Tree: equality & range queries (default)\n• GIN: JSONB containment (@>), arrays, and full-text tsvector\n• GiST: geospatial (PostGIS) & exclusion constraints\n• BRIN: huge append-only time-series tables (100x smaller than B-Tree!)\n\nAlways verify with EXPLAIN (ANALYZE, BUFFERS) — row estimates lie, buffer reads don't.",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [
+      {
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+        "domain": "postgresql.org",
+        "display": "postgresql.org/docs/current/indexes-types.html"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 6420,
+      "retweets": 899,
+      "replies": 385,
+      "bookmarks": 5890,
+      "views": 520000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 6
+  },
+  {
+    "id": "1900000000000096537",
+    "url": "https://x.com/sofia_ux/status/1900000000000096537",
+    "created_at": "2026-09-19T13:30:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "sofia_ux",
+      "name": "Sofia Braga",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%239333ea%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Checklist rápido de acessibilidade (a11y) pra qualquer interface web ou extensão:\n\n• Navegação completa por teclado (Tab, Esc fecha modais/drawers, / foca busca)\n• Contraste mínimo 4.5:1 no texto secundário (tanto no modo escuro quanto no claro)\n• aria-label nos botões que têm apenas ícone\n• Focus ring visível — nunca remova outline sem substituto",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "domain": "w3.org",
+        "display": "w3.org/WAI/ARIA/apg/"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1280,
+      "retweets": 179,
+      "replies": 77,
+      "bookmarks": 940,
+      "views": 88000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 7
+  },
+  {
+    "id": "1900000000000110328",
+    "url": "https://x.com/tomas_indie/status/1900000000000110328",
+    "created_at": "2026-09-05T15:10:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "tomas_indie",
+      "name": "Tomás Ferreira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ETF%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Wrote down everything we learned shipping three small dev tools this year: why an instant browser demo beats a 10-paragraph README every single time, and how to write a privacy policy devs actually trust.",
+    "is_note_tweet": false,
+    "article": {
+      "title": "The Zero-Dependency Open-Source Launch Playbook for Solo Devs",
+      "preview_text": "How shipping a clickable live Web Demo alongside a clean GitHub Release turns casual repository visitors into real users and contributors.",
+      "cover_url": ""
+    },
+    "links": [
+      {
+        "url": "https://x.com/tomas_indie/article/zero-dep-oss-playbook",
+        "domain": "x.com",
+        "display": "x.com/tomas_indie/article/zero-dep-oss-playbook"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1940,
+      "retweets": 272,
+      "replies": 116,
+      "bookmarks": 1520,
+      "views": 146000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": true
+    },
+    "saved_order": 8
+  },
+  {
+    "id": "1900000000000124119",
+    "url": "https://x.com/liam_rust/status/1900000000000124119",
+    "created_at": "2026-08-24T11:05:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "liam_rust",
+      "name": "Liam OConnor",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ELO%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Node.js 22+ already ships with a built-in test runner (node --test), native fetch, WebSocket, SQLite, watch mode, and .env support.\n\nBefore reaching for 14 devDependencies on a CLI or side project, check if the standard library already solves it cleanly.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://nodejs.org/api/test.html",
+        "domain": "nodejs.org",
+        "display": "nodejs.org/api/test.html"
+      },
+      {
+        "url": "https://github.com/example-oss/zero-dep-node-cli",
+        "domain": "github.com",
+        "display": "github.com/example-oss/zero-dep-node-cli"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 3780,
+      "retweets": 529,
+      "replies": 227,
+      "bookmarks": 2110,
+      "views": 265000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 9
+  },
+  {
+    "id": "1900000000000137910",
+    "url": "https://x.com/nadia_staff/status/1900000000000137910",
+    "created_at": "2026-08-11T19:45:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "nadia_staff",
+      "name": "Nadia Patel",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ENP%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Staff Engineer portfolio advice that actually works in 2026:\n\nRecruiters and hiring managers spend ~45 seconds on a GitHub repo. Make those 45 seconds count:\n1. State the exact real-world pain in 2 lines\n2. Put a clickable Demo link above the fold (no login, no install)\n3. Document 3 concrete engineering trade-offs (what broke, why you chose X over Y)\n4. Include real automated tests + a clean security/privacy section\n\nOne deep, useful tool beats ten half-finished tutorial clones.",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 4890,
+      "retweets": 685,
+      "replies": 293,
+      "bookmarks": 4320,
+      "views": 390000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 10
+  },
+  {
+    "id": "1900000000000151701",
+    "url": "https://x.com/elena_agents/status/1900000000000151701",
+    "created_at": "2026-07-30T10:12:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "elena_agents",
+      "name": "Elena Vance",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%237c3aed%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EEV%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Open-source prompt evaluation framework for RAG pipelines — runs deterministic assertions + LLM-as-judge locally with Ollama or Claude API. Zero cloud lock-in:",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/example-oss/local-rag-eval",
+        "domain": "github.com",
+        "display": "github.com/example-oss/local-rag-eval"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2310,
+      "retweets": 323,
+      "replies": 139,
+      "bookmarks": 1980,
+      "views": 162000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 11
+  },
+  {
+    "id": "1900000000000165492",
+    "url": "https://x.com/rafael_arch/status/1900000000000165492",
+    "created_at": "2026-07-18T17:20:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "rafael_arch",
+      "name": "Rafael Nogueira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23059669%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ERN%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Dica de segurança pra quem cria extensões de navegador:\n\nNunca peça \"host_permissions\": [\"<all_urls>\"] nem \"tabs\" se o seu content script só precisa rodar em 1 domínio. Permissões mínimas reduzem drasticamente o atrito na auditoria de devs e na revisão da Chrome Web Store.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": {
+      "id": "1899000000000000101",
+      "url": "https://x.com/maya_systems/status/1899000000000000101",
+      "created_at": "2026-07-17T20:00:00.000Z",
+      "lang": "en",
+      "author": {
+        "handle": "maya_systems",
+        "name": "Maya Lin",
+        "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EML%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "verified": true
+      },
+      "text": "The single fastest way to earn trust for a browser extension: permissions: [] in manifest.json + unminified ES modules anyone can read in 2 minutes.",
+      "is_note_tweet": false,
+      "article": null,
+      "links": [],
+      "media": [],
+      "quoted_tweet": null,
+      "metrics": {
+        "likes": 980,
+        "retweets": 110,
+        "replies": 34,
+        "bookmarks": 420,
+        "views": 61000
+      },
+      "flags": {
+        "is_long": false,
+        "has_media": false,
+        "has_video": false,
+        "has_photo": false,
+        "has_quote": false,
+        "has_github": false,
+        "has_youtube": false,
+        "has_x_article": false
+      }
+    },
+    "metrics": {
+      "likes": 1540,
+      "retweets": 216,
+      "replies": 92,
+      "bookmarks": 1090,
+      "views": 98000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": true,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 12
+  },
+  {
+    "id": "1900000000000179283",
+    "url": "https://x.com/kaito_ui/status/1900000000000179283",
+    "created_at": "2026-07-04T08:40:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "kaito_ui",
+      "name": "Kaito Sato",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23db2777%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EKS%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Building instant accent-insensitive search with <mark> highlighting in vanilla JS:\n\nNormalize both query and text via String.prototype.normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''), map character offsets back to the original string, and escape HTML before wrapping matched ranges. Zero regex injection bugs, handles Portuguese/Spanish/French seamlessly.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://gist.github.com/example/accent-safe-highlight",
+        "domain": "gist.github.com",
+        "display": "gist.github.com/example/accent-safe-highlight"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1870,
+      "retweets": 262,
+      "replies": 112,
+      "bookmarks": 1450,
+      "views": 131000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 13
+  },
+  {
+    "id": "1900000000000193074",
+    "url": "https://x.com/clara_db/status/1900000000000193074",
+    "created_at": "2026-06-22T14:55:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "clara_db",
+      "name": "Clara Mendez",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230284c7%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ECM%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Great 25-minute YouTube deep dive on SQLite WAL mode, busy_timeout, and atomic file writes for single-node SaaS apps. Worth watching before spinning up a managed cluster you don't need yet:",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://www.youtube.com/watch?v=example-sqlite-wal",
+        "domain": "youtube.com",
+        "display": "youtube.com/watch"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2740,
+      "retweets": 384,
+      "replies": 164,
+      "bookmarks": 2390,
+      "views": 215000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": true,
+      "has_video": true,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": true,
+      "has_x_article": false
+    },
+    "saved_order": 14
+  },
+  {
+    "id": "1900000000000206865",
+    "url": "https://x.com/tomas_indie/status/1900000000000206865",
+    "created_at": "2026-06-11T16:00:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "tomas_indie",
+      "name": "Tomás Ferreira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ETF%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Erros de pricing que quase mataram meu micro-SaaS no primeiro ano:\n\n1. Plano grátis sem limite claro virou custo de suporte infinito\n2. Cobrar R$ 19/mês atrai mais churn do que R$ 79/mês com entrega B2B real\n3. Esconder o preço atrás de \"Fale com vendas\" derrubou 60% da conversão self-serve\n\nQuando simplifiquei pra 2 planos transparentes no Stripe + demo sem cadastro, o MRR dobrou em 90 dias.",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 3120,
+      "retweets": 437,
+      "replies": 187,
+      "bookmarks": 2450,
+      "views": 240000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 15
+  },
+  {
+    "id": "1900000000000220656",
+    "url": "https://x.com/maya_systems/status/1900000000000220656",
+    "created_at": "2026-05-29T12:15:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "maya_systems",
+      "name": "Maya Lin",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EML%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Always validate window.postMessage handlers in content scripts:\n\n1. Check event.source === window\n2. Check event.origin === window.location.origin\n3. Validate a strict message schema and payload size cap\n4. Never trust postMessage HTML — treat every field as untrusted text",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage",
+        "domain": "developer.mozilla.org",
+        "display": "developer.mozilla.org/en-US/docs/Web/API/Window/postMessage"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2210,
+      "retweets": 309,
+      "replies": 133,
+      "bookmarks": 1730,
+      "views": 158000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 16
+  },
+  {
+    "id": "1900000000000234447",
+    "url": "https://x.com/henrique_ai/status/1900000000000234447",
+    "created_at": "2026-05-14T20:30:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "henrique_ai",
+      "name": "Henrique Costa",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%234f46e5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EHC%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Guia prático de contexto enxuto pra agentes de IA (Claude Code / Codex):\n\nQuanto menor e mais objetivo o contexto inicial, menos alucinação em refactors grandes. Divida tarefas em fases verificáveis, rode testes reais após cada etapa e registre decisões fechadas em um resumo curto.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1830,
+      "retweets": 256,
+      "replies": 110,
+      "bookmarks": 1620,
+      "views": 129000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 17
+  },
+  {
+    "id": "1900000000000248238",
+    "url": "https://x.com/liam_rust/status/1900000000000248238",
+    "created_at": "2026-04-27T11:25:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "liam_rust",
+      "name": "Liam OConnor",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ELO%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Open-source self-hosted bookmark, RSS, and read-it-later tools directory — great inspiration if you care about owning your personal knowledge graph locally:",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/example-oss/awesome-local-first-tools",
+        "domain": "github.com",
+        "display": "github.com/example-oss/awesome-local-first-tools"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 3450,
+      "retweets": 483,
+      "replies": 207,
+      "bookmarks": 3890,
+      "views": 295000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 18
+  },
+  {
+    "id": "1900000000000262029",
+    "url": "https://x.com/sofia_ux/status/1900000000000262029",
+    "created_at": "2026-04-12T15:45:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "sofia_ux",
+      "name": "Sofia Braga",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%239333ea%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Design system rule of thumb for dense productivity tools (Notion, Linear, Raycast style):\n\n• 14px base body, 12px metadata, 10.5px uppercase section headers\n• Monospace strictly for numbers, counters, dates, and keyboard shortcuts\n• Keep primary actions subtle — reserve bright accent gradients for the single main CTA",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://www.figma.com/community",
+        "domain": "figma.com",
+        "display": "figma.com/community"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 4180,
+      "retweets": 585,
+      "replies": 251,
+      "bookmarks": 3670,
+      "views": 342000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 19
+  },
+  {
+    "id": "1900000000000275820",
+    "url": "https://x.com/nadia_staff/status/1900000000000275820",
+    "created_at": "2026-03-29T18:10:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "nadia_staff",
+      "name": "Nadia Patel",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ENP%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Short essay on why 1-page ADRs saved our team from re-litigating the same storage and frontend decisions every 6 months.",
+    "is_note_tweet": false,
+    "article": {
+      "title": "How to Write Architecture Decision Records (ADRs) People Actually Read",
+      "preview_text": "A one-page template covering Context, Decision, Alternatives Considered, and Consequences — ideal for solo repos and scaling engineering teams.",
+      "cover_url": ""
+    },
+    "links": [
+      {
+        "url": "https://x.com/nadia_staff/article/readable-adrs",
+        "domain": "x.com",
+        "display": "x.com/nadia_staff/article/readable-adrs"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1760,
+      "retweets": 246,
+      "replies": 106,
+      "bookmarks": 1410,
+      "views": 118000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": true
+    },
+    "saved_order": 20
+  },
+  {
+    "id": "1900000000000289611",
+    "url": "https://x.com/clara_db/status/1900000000000289611",
+    "created_at": "2026-03-15T09:50:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "clara_db",
+      "name": "Clara Mendez",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230284c7%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ECM%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Docker multi-stage builds cut our production Node/TypeScript image from 1.1 GB down to 92 MB and shaved 3 minutes off every GitHub Actions deploy. Don't ship build caches or devDependencies to prod.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/example-oss/minimal-node-docker",
+        "domain": "github.com",
+        "display": "github.com/example-oss/minimal-node-docker"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2630,
+      "retweets": 368,
+      "replies": 158,
+      "bookmarks": 1840,
+      "views": 201000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 21
+  },
+  {
+    "id": "1900000000000303402",
+    "url": "https://x.com/rafael_arch/status/1900000000000303402",
+    "created_at": "2026-02-26T13:15:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "rafael_arch",
+      "name": "Rafael Nogueira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23059669%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ERN%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Ferramenta gratuita e open-source pra gerar diagramas de arquitetura direto de texto (Mermaid + Excalidraw) e versionar junto com o README no Git. Adeus prints desatualizados de 2023.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/mermaid-js/mermaid",
+        "domain": "github.com",
+        "display": "github.com/mermaid-js/mermaid"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1490,
+      "retweets": 209,
+      "replies": 89,
+      "bookmarks": 1230,
+      "views": 104000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 22
+  },
+  {
+    "id": "1900000000000317193",
+    "url": "https://x.com/elena_agents/status/1900000000000317193",
+    "created_at": "2026-02-10T16:40:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "elena_agents",
+      "name": "Elena Vance",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%237c3aed%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EEV%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Structured outputs + deterministic post-processing beats giant monolithic prompts every time. Let the LLM handle ambiguity, and let plain code handle parsing, deduplication, and validation.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 5120,
+      "retweets": 717,
+      "replies": 307,
+      "bookmarks": 3740,
+      "views": 405000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 23
+  },
+  {
+    "id": "1900000000000330984",
+    "url": "https://x.com/kaito_ui/status/1900000000000330984",
+    "created_at": "2026-01-24T10:35:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "kaito_ui",
+      "name": "Kaito Sato",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23db2777%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EKS%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Container queries (@container) + CSS Grid minmax(0, 1fr) eliminated 80% of our fragile breakpoint hacks. Components finally adapt to their sidebar/drawer width instead of the whole viewport.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+        "domain": "developer.mozilla.org",
+        "display": "developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 3290,
+      "retweets": 461,
+      "replies": 197,
+      "bookmarks": 2560,
+      "views": 249000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 24
+  },
+  {
+    "id": "1900000000000344775",
+    "url": "https://x.com/tomas_indie/status/1900000000000344775",
+    "created_at": "2025-12-18T14:00:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "tomas_indie",
+      "name": "Tomás Ferreira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ETF%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Cold truth about developer distribution: devs ignore flashy landing pages, but they immediately star and share a clean GitHub repo that solves an annoying problem they hit this week — especially with a 30-second GIF in the README.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2980,
+      "retweets": 417,
+      "replies": 179,
+      "bookmarks": 1910,
+      "views": 230000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 25
+  },
+  {
+    "id": "1900000000000358566",
+    "url": "https://x.com/liam_rust/status/1900000000000358566",
+    "created_at": "2025-11-30T19:20:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "liam_rust",
+      "name": "Liam OConnor",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ELO%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Writing a pure-Node ZIP archive generator in 80 lines (zero dependencies):\n\nAll you need is CRC32, zlib.deflateRawSync, local file headers (0x04034b50), central directory entries (0x02014b50), and the end-of-central-directory record (0x06054b50).\n\nRuns identically on Windows, macOS, and Linux CI runners with no PowerShell or zip binary required.",
+    "is_note_tweet": true,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/example-oss/tiny-zip-mjs",
+        "domain": "github.com",
+        "display": "github.com/example-oss/tiny-zip-mjs"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1840,
+      "retweets": 258,
+      "replies": 110,
+      "bookmarks": 1620,
+      "views": 138000
+    },
+    "flags": {
+      "is_long": true,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 26
+  },
+  {
+    "id": "1900000000000372357",
+    "url": "https://x.com/henrique_ai/status/1900000000000372357",
+    "created_at": "2025-11-12T11:50:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "henrique_ai",
+      "name": "Henrique Costa",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%234f46e5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EHC%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": false
+    },
+    "text": "Episódio excelente de podcast sobre Engenharia de Produto, UX minimalista e como construir software que continua rápido mesmo com milhares de itens locais no navegador:",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://www.youtube.com/watch?v=example-local-first-talk",
+        "domain": "youtube.com",
+        "display": "youtube.com/watch"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 890,
+      "retweets": 125,
+      "replies": 53,
+      "bookmarks": 710,
+      "views": 64000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": true,
+      "has_video": true,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": true,
+      "has_x_article": false
+    },
+    "saved_order": 27
+  },
+  {
+    "id": "1900000000000386148",
+    "url": "https://x.com/nadia_staff/status/1900000000000386148",
+    "created_at": "2025-10-20T17:05:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "nadia_staff",
+      "name": "Nadia Patel",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ENP%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "System design study roadmap for backend engineers: focus on real failure modes (thundering herd, idempotency keys, backpressure, clock skew, write-ahead logs) rather than memorizing generic box diagrams.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://roadmap.sh/system-design",
+        "domain": "roadmap.sh",
+        "display": "roadmap.sh/system-design"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 4310,
+      "retweets": 603,
+      "replies": 259,
+      "bookmarks": 4090,
+      "views": 355000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 28
+  },
+  {
+    "id": "1900000000000399939",
+    "url": "https://x.com/sofia_ux/status/1900000000000399939",
+    "created_at": "2025-09-14T12:25:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "sofia_ux",
+      "name": "Sofia Braga",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%239333ea%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Como organizar seu \"segundo cérebro\" técnico sem virar acumulador digital:\n\n1. Capture sem fricção (1 clique ou passivo)\n2. Triagem semanal de 10 minutos: marque como Lido, Favorito ou Arquivado\n3. Só escreva notas nos 10% que você realmente quer aplicar\n\nSalvar sem triagem é só mudar a bagunça de lugar.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2670,
+      "retweets": 374,
+      "replies": 160,
+      "bookmarks": 2290,
+      "views": 189000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 29
+  },
+  {
+    "id": "1900000000000413730",
+    "url": "https://x.com/maya_systems/status/1900000000000413730",
+    "created_at": "2025-08-08T15:30:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "maya_systems",
+      "name": "Maya Lin",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EML%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Reminder before exporting a .har file from browser DevTools: HAR archives include your Cookie and Authorization headers! Always strip them locally and delete the raw .har file once you've extracted the clean JSON payload.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 3890,
+      "retweets": 545,
+      "replies": 233,
+      "bookmarks": 2740,
+      "views": 312000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 30
+  },
+  {
+    "id": "1900000000000427521",
+    "url": "https://x.com/clara_db/status/1900000000000427521",
+    "created_at": "2025-07-02T10:00:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "clara_db",
+      "name": "Clara Mendez",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%230284c7%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ECM%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Useful cheatsheet of HTTP caching headers that actually matter for static web apps & GitHub Pages: immutable hashed assets, ETag revalidation, and stale-while-revalidate.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+        "domain": "developer.mozilla.org",
+        "display": "developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1920,
+      "retweets": 269,
+      "replies": 115,
+      "bookmarks": 1580,
+      "views": 141000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 31
+  },
+  {
+    "id": "1900000000000441312",
+    "url": "https://x.com/elena_agents/status/1900000000000441312",
+    "created_at": "2025-05-19T14:15:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "elena_agents",
+      "name": "Elena Vance",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%237c3aed%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3EEV%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "A practical trick for building fast client-side full-text search over 5,000+ items: pre-compute a single accent-normalized search string per item in a Map on load. Queries stay under 4ms on every keystroke with zero external search library.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/example-oss/fast-client-search",
+        "domain": "github.com",
+        "display": "github.com/example-oss/fast-client-search"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 2460,
+      "retweets": 344,
+      "replies": 148,
+      "bookmarks": 2150,
+      "views": 179000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 32
+  },
+  {
+    "id": "1900000000000455103",
+    "url": "https://x.com/tomas_indie/status/1900000000000455103",
+    "created_at": "2025-03-11T16:45:00.000Z",
+    "lang": "en",
+    "author": {
+      "handle": "tomas_indie",
+      "name": "Tomás Ferreira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ETF%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Substack essay worth reading on why calm, focused single-purpose tools (built by small teams) consistently outlast bloated all-in-one platforms.",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://substack.com/home",
+        "domain": "substack.com",
+        "display": "substack.com/home"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1340,
+      "retweets": 188,
+      "replies": 80,
+      "bookmarks": 980,
+      "views": 92000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": false,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 33
+  },
+  {
+    "id": "1900000000000468894",
+    "url": "https://x.com/rafael_arch/status/1900000000000468894",
+    "created_at": "2024-11-22T18:30:00.000Z",
+    "lang": "pt",
+    "author": {
+      "handle": "rafael_arch",
+      "name": "Rafael Nogueira",
+      "avatar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23059669%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2253%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%3ERN%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "verified": true
+    },
+    "text": "Boilerplate mínimo de GitHub Actions pra publicar site estático no GitHub Pages automaticamente a cada push na main — sem branch gh-pages suja e sem token manual:",
+    "is_note_tweet": false,
+    "article": null,
+    "links": [
+      {
+        "url": "https://github.com/actions/deploy-pages",
+        "domain": "github.com",
+        "display": "github.com/actions/deploy-pages"
+      }
+    ],
+    "media": [],
+    "quoted_tweet": null,
+    "metrics": {
+      "likes": 1180,
+      "retweets": 165,
+      "replies": 71,
+      "bookmarks": 1020,
+      "views": 81000
+    },
+    "flags": {
+      "is_long": false,
+      "has_media": false,
+      "has_video": false,
+      "has_photo": false,
+      "has_quote": false,
+      "has_github": true,
+      "has_youtube": false,
+      "has_x_article": false
+    },
+    "saved_order": 34
+  }
+]

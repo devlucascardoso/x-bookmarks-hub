@@ -1,0 +1,21 @@
+# Personal exports & local data (NEVER commit)
+*.har
+*.HAR
+bookmarks.json
+state.json
+state.backup.json
+data/
+
+# Build output
+dist/
+
+# Dependencies & caches
+node_modules/
+.cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

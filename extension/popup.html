@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks Hub for X</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="popup-brand">
+        <img src="icons/icon-32.png" alt="" width="28" height="28" class="popup-logo" />
+        <div>
+          <h1 id="p-title">Bookmarks Hub</h1>
+          <div class="popup-status">
+            <span class="status-dot"></span>
+            <span id="p-status">Passive capture ready</span>
+          </div>
+        </div>
+      </div>
+      <button id="p-lang-btn" class="lang-chip" type="button" title="EN / PT-BR">EN</button>
+    </header>
+
+    <section class="metrics-grid">
+      <div class="metric-box">
+        <span id="p-total-val" class="metric-val mono">0</span>
+        <span id="p-total-label" class="metric-lbl">Captured</span>
+      </div>
+      <div class="metric-box">
+        <span id="p-unread-val" class="metric-val mono">0</span>
+        <span id="p-unread-label" class="metric-lbl">Unread</span>
+      </div>
+    </section>
+
+    <p id="p-last-sync" class="last-sync">Scroll x.com/i/bookmarks to capture</p>
+
+    <div class="actions-stack">
+      <button id="p-open-hub" class="btn-primary" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span id="p-open-hub-lbl">Open Bookmarks Hub</span>
+      </button>
+
+      <div class="actions-row">
+        <button id="p-open-x" class="btn-secondary" type="button">
+          <span id="p-open-x-lbl">Go to X Bookmarks</span>
+        </button>
+        <button id="p-import" class="btn-secondary" type="button">
+          <span id="p-import-lbl">Import .har / .json</span>
+        </button>
+      </div>
+
+      <button id="p-export" class="btn-ghost" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="p-export-lbl">Export clean JSON</span>
+      </button>
+    </div>
+
+    <footer id="p-privacy" class="popup-footer">
+      100% local · Zero telemetry · CSP-proof MV3
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
