@@ -10,7 +10,9 @@ Turn thousands of buried X bookmarks into an instant, searchable, categorized kn
 
 Try it directly in your browser (preloaded with 34 synthetic dev bookmarks — or drag & drop your own `.har` / `.json` file processed 100% locally):
 
-👉 **GitHub Pages Demo:** `https://devlucascardoso.github.io/x-bookmarks-hub/` *(enable GitHub Pages via GitHub Actions on push)*
+👉 **GitHub Pages Demo:** [devlucascardoso.github.io/x-bookmarks-hub](https://devlucascardoso.github.io/x-bookmarks-hub/)
+
+[![Bookmarks Hub for X — Live Web Demo showing categories, auto-tags, search bar, and bookmark cards](./docs/screenshots/demo-dark.png)](https://devlucascardoso.github.io/x-bookmarks-hub/)
 
 ---
 
