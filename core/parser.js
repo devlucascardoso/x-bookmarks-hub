@@ -305,7 +305,9 @@ function collectInstructionArrays(data) {
     root?.bookmark_timeline_v2?.timeline?.instructions,
     root?.bookmark_timeline?.timeline?.instructions,
     root?.bookmark_collection_timeline?.timeline?.instructions,
-    root?.bookmark_search_timeline?.timeline?.instructions
+    root?.bookmark_search_timeline?.timeline?.instructions,
+    root?.bookmarks_search_timeline?.timeline?.instructions,
+    root?.search_by_raw_query?.bookmarks_search_timeline?.timeline?.instructions
   ];
 
   for (const arr of knownPaths) {
@@ -317,7 +319,7 @@ function collectInstructionArrays(data) {
   const stack = [{ node: root, depth: 0 }];
   while (stack.length > 0) {
     const { node, depth } = stack.pop();
-    if (!node || typeof node !== 'object' || depth > 5) continue;
+    if (!node || typeof node !== 'object' || depth > 7) continue;
     if (Array.isArray(node.instructions)) {
       out.push(node.instructions);
       continue;

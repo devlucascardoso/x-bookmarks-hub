@@ -25,7 +25,6 @@ function applyLabels(summary) {
   tr = createTranslator(currentLang);
   document.documentElement.lang = currentLang;
   $('p-title').textContent = tr.t('appShort');
-  $('p-status').textContent = tr.t('popupStatusActive');
   $('p-total-label').textContent = tr.t('popupTotalLabel');
   $('p-unread-label').textContent = tr.t('popupUnreadLabel');
   $('p-open-hub-lbl').textContent = tr.t('popupOpenHub');
@@ -35,23 +34,30 @@ function applyLabels(summary) {
   $('p-privacy').textContent = tr.t('popupPrivacy');
   $('p-lang-btn').textContent = currentLang === 'pt-BR' ? 'PT' : 'EN';
 
+  const needsReloadHint = Boolean(summary && !summary.total && !summary.hookReadyAt);
+  const dot = document.querySelector('.status-dot');
+  if (dot) dot.classList.toggle('is-idle', needsReloadHint);
+  $('p-status').textContent = needsReloadHint
+    ? tr.t('popupStatusReload')
+    : tr.t('popupStatusActive');
+
   if (summary) {
     $('p-total-val').textContent = Number(summary.total || 0).toLocaleString(currentLang);
     $('p-unread-val').textContent = Number(summary.unreadCount || 0).toLocaleString(currentLang);
     const formatted = formatRelativeTime(summary.lastCapturedAt, currentLang);
     $('p-last-sync').textContent = formatted
       ? tr.t('popupLastSync', { time: formatted })
-      : tr.t('popupNeverSync');
+      : (needsReloadHint ? tr.t('popupReloadHint') : tr.t('popupNeverSync'));
   }
 }
 
-let cachedSummary = { total: 0, unreadCount: 0, lastCapturedAt: null };
+let cachedSummary = { total: 0, unreadCount: 0, lastCapturedAt: null, hookReadyAt: null };
 
 async function loadSummary() {
   try {
     cachedSummary = await BookmarksDB.getSummary();
   } catch {
-    cachedSummary = { total: 0, unreadCount: 0, lastCapturedAt: null };
+    cachedSummary = { total: 0, unreadCount: 0, lastCapturedAt: null, hookReadyAt: null };
   }
   applyLabels(cachedSummary);
 }

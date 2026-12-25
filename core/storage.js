@@ -117,7 +117,7 @@ export const BookmarksDB = {
     }
 
     const total = existingMap.size;
-    if (added > 0) {
+    if (added > 0 || updated > 0) {
       metaStore.put({
         key: 'capture_stats',
         value: { lastCapturedAt: nowIso, totalCaptured: total }
@@ -276,10 +276,11 @@ export const BookmarksDB = {
   },
 
   async getSummary() {
-    const [bookmarks, stateMap, captureStats] = await Promise.all([
+    const [bookmarks, stateMap, captureStats, hookStatus] = await Promise.all([
       this.getAllBookmarks(),
       this.getAllState(),
-      this.getMeta('capture_stats', null)
+      this.getMeta('capture_stats', null),
+      this.getMeta('hook_status', null)
     ]);
     let readCount = 0;
     let archivedCount = 0;
@@ -292,7 +293,8 @@ export const BookmarksDB = {
       total: bookmarks.length,
       readCount,
       unreadCount: Math.max(0, bookmarks.length - readCount - archivedCount),
-      lastCapturedAt: captureStats?.lastCapturedAt || null
+      lastCapturedAt: captureStats?.lastCapturedAt || null,
+      hookReadyAt: hookStatus?.lastReadyAt || null
     };
   },
 

@@ -31,7 +31,7 @@ async function updateBadge(explicitCount) {
 }
 
 const ALLOWED_HUB_HASHES = new Set(['', 'import']);
-const ALLOWED_X_ORIGINS = new Set(['https://x.com', 'https://twitter.com']);
+const ALLOWED_X_ORIGINS = new Set(['https://x.com', 'https://twitter.com', 'https://mobile.x.com', 'https://mobile.twitter.com']);
 
 function parseOrigin(urlStr) {
   if (!urlStr || typeof urlStr !== 'string') return '';
@@ -111,6 +111,7 @@ async function handleCapturePayload(bodyText) {
 }
 
 chrome.runtime.onInstalled.addListener(() => {
+  void BookmarksDB.setMeta('hook_status', null).catch(() => {});
   void updateBadge();
 });
 
@@ -121,6 +122,18 @@ chrome.runtime.onStartup.addListener(() => {
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || typeof msg !== 'object') return false;
   if (!sender || sender.id !== chrome.runtime.id) return false;
+
+  if (msg.type === 'HOOK_READY') {
+    const origin = parseOrigin(sender.origin || sender.url || sender.tab?.url || '');
+    if (!ALLOWED_X_ORIGINS.has(origin)) {
+      sendResponse({ ok: false, error: 'Invalid sender origin' });
+      return false;
+    }
+    BookmarksDB.setMeta('hook_status', { lastReadyAt: new Date().toISOString() })
+      .then(() => sendResponse({ ok: true }))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
 
   if (msg.type === 'CAPTURE_PAYLOAD') {
     // Only accept captures from x.com / twitter.com content scripts

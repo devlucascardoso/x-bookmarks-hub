@@ -63,6 +63,10 @@ body {
   background: #34d399;
   box-shadow: 0 0 6px rgba(52, 211, 153, 0.7);
 }
+.status-dot.is-idle {
+  background: #fbbf24;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.65);
+}
 
 .lang-chip {
   background: #141822;

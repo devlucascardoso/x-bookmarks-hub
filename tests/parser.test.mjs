@@ -275,3 +275,39 @@ test('UI security helpers block XSS, CSS color injection, and untrusted SVG data
     true
   );
 });
+
+test('extractTweetsFromGraphQL supports x-web search_by_raw_query.bookmarks_search_timeline', () => {
+  const payload = {
+    data: {
+      search_by_raw_query: {
+        bookmarks_search_timeline: {
+          timeline: {
+            instructions: [
+              {
+                entries: [
+                  {
+                    content: {
+                      itemContent: {
+                        tweet_results: {
+                          result: {
+                            rest_id: '42424242',
+                            core: { user_results: { result: { legacy: { screen_name: 'searchdev', name: 'Search Dev' } } } },
+                            legacy: { id_str: '42424242', full_text: 'Bookmark search hit', created_at: 'Fri Dec 25 12:00:00 +0000 2026' }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  };
+  const tweets = extractTweetsFromGraphQL(payload);
+  assert.equal(tweets.length, 1);
+  assert.equal(tweets[0].id, '42424242');
+  assert.equal(tweets[0].author.handle, 'searchdev');
+});
