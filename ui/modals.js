@@ -20,16 +20,142 @@ export function createModalControllers(ctx) {
   const modalBackdrop = document.getElementById('modal-backdrop');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
+  const modalCloseBtn = document.getElementById('modal-close-btn');
+
+  let modalLocked = false;
+  let activeModalCleanup = null;
+
+  function setModalLocked(locked) {
+    modalLocked = Boolean(locked);
+    if (modalCloseBtn) {
+      modalCloseBtn.disabled = modalLocked;
+      modalCloseBtn.classList.toggle('hidden', modalLocked);
+    }
+  }
 
   function openModal(title, html) {
+    if (typeof activeModalCleanup === 'function') {
+      try { activeModalCleanup(); } catch {}
+      activeModalCleanup = null;
+    }
+    setModalLocked(false);
     modalTitle.textContent = title;
     modalBody.innerHTML = html;
     modalBackdrop.classList.remove('hidden');
   }
 
-  function closeModal() {
+  function closeModal(force = false) {
+    if (modalLocked && force !== true) return;
+    if (typeof activeModalCleanup === 'function') {
+      try { activeModalCleanup(); } catch {}
+      activeModalCleanup = null;
+    }
+    setModalLocked(false);
     modalBackdrop.classList.add('hidden');
     modalBody.innerHTML = '';
+  }
+
+  function sendExtMessage(payload) {
+    return new Promise((resolve) => {
+      try {
+        if (typeof chrome === 'undefined' || !chrome.runtime?.sendMessage) {
+          resolve({ ok: false, code: 'NO_EXTENSION', error: 'Extension runtime unavailable.' });
+          return;
+        }
+        chrome.runtime.sendMessage(payload, (res) => {
+          if (chrome.runtime.lastError) {
+            resolve({ ok: false, code: 'RUNTIME_ERROR', error: chrome.runtime.lastError.message });
+            return;
+          }
+          resolve(res || { ok: false, code: 'EMPTY_RESPONSE', error: 'No response from background.' });
+        });
+      } catch (err) {
+        resolve({ ok: false, code: 'RUNTIME_ERROR', error: String(err?.message || err) });
+      }
+    });
+  }
+
+  function formatXError(code, fallbackError, tr) {
+    if (code === 'AUTH_ERROR' || code === 'NO_SESSION' || code === 'NOT_SIGNED_IN') return tr.t('xErrAuth');
+    if (code === 'ENDPOINT_NOT_FOUND') return tr.t('xErrEndpoint');
+    if (code === 'NO_X_TAB') return tr.t('xErrNoTab');
+    if (code === 'RATE_LIMITED') return tr.t('xErrRateLimit');
+    if (code === 'JOB_IN_PROGRESS') return tr.t('xErrJobBusy');
+    return fallbackError || code || 'Error';
+  }
+
+  function mountXConnectionBox(containerEl, tr, onStatusChange) {
+    let connState = { connected: false, signedIn: false, origin: null, busy: false };
+
+    function renderBox(customText = null) {
+      if (!containerEl) return;
+      const isReady = connState.connected && connState.signedIn && !connState.busy;
+      containerEl.classList.toggle('is-ready', isReady);
+      containerEl.classList.toggle('is-warn', !isReady && !connState.busy);
+
+      let text = customText;
+      if (!text) {
+        if (connState.busy) text = tr.t('xConnChecking');
+        else if (isReady) text = tr.t('xConnReady', { origin: connState.origin || 'https://x.com' });
+        else if (connState.connected && !connState.signedIn) text = tr.t('xConnNotSignedIn');
+        else text = tr.t('xConnNoTab');
+      }
+
+      containerEl.innerHTML = `
+        <div class="x-conn-left">
+          <span class="x-conn-dot"></span>
+          <span>${esc(text)}</span>
+        </div>
+        ${!isReady && !connState.busy ? `
+          <div class="x-conn-actions">
+            <button id="x-conn-open-btn" class="btn-sm" type="button">${esc(tr.t('xConnOpenTabBtn'))}</button>
+            <button id="x-conn-retry-btn" class="text-btn" type="button">${esc(tr.t('xConnRetryBtn'))}</button>
+          </div>
+        ` : ''}
+      `;
+
+      const openBtn = containerEl.querySelector('#x-conn-open-btn');
+      if (openBtn) {
+        openBtn.addEventListener('click', async () => {
+          connState.busy = true;
+          renderBox(tr.t('xConnOpening'));
+          onStatusChange(false);
+          const openActive = Boolean(connState.connected && !connState.signedIn);
+          const res = await sendExtMessage({ type: 'OPEN_X_TAB', active: openActive });
+          connState = {
+            connected: Boolean(res?.connected),
+            signedIn: Boolean(res?.signedIn),
+            origin: res?.origin || null,
+            busy: false
+          };
+          renderBox();
+          onStatusChange(connState.connected && connState.signedIn);
+        });
+      }
+
+      const retryBtn = containerEl.querySelector('#x-conn-retry-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => void check());
+      }
+    }
+
+    async function check() {
+      connState.busy = true;
+      renderBox();
+      onStatusChange(false);
+      const res = await sendExtMessage({ type: 'CHECK_X_CONNECTION' });
+      connState = {
+        connected: Boolean(res?.connected),
+        signedIn: Boolean(res?.signedIn),
+        origin: res?.origin || null,
+        busy: false
+      };
+      renderBox();
+      onStatusChange(connState.connected && connState.signedIn);
+    }
+
+    void check();
+    return { check };
   }
 
   // =========================================================
@@ -179,6 +305,15 @@ export function createModalControllers(ctx) {
           <button id="clear-local-btn" class="btn-danger-outline" type="button">${esc(tr.t('clearDataBtn'))}</button>
         </div>
       </div>
+
+      ${hubMode === 'extension' ? `
+        <div>
+          <h3 class="modal-section-title">${esc(tr.t('xAccountDangerTitle'))}</h3>
+          <div class="danger-row">
+            <button id="clear-all-x-modal-btn" class="btn-danger-outline" type="button">${esc(tr.t('xAccountClearAllBtn'))}</button>
+          </div>
+        </div>
+      ` : ''}
     `;
 
     openModal(tr.t('modalImportTitle'), html);
@@ -314,6 +449,11 @@ export function createModalControllers(ctx) {
       ctx.showToast(tr.t('clearDataDone'), 'ok');
       closeModal();
     });
+
+    const clearAllXBtn = document.getElementById('clear-all-x-modal-btn');
+    if (clearAllXBtn) {
+      clearAllXBtn.addEventListener('click', () => openClearAllOnXModal());
+    }
   }
 
   // =========================================================
@@ -539,11 +679,357 @@ export function createModalControllers(ctx) {
     openModal(tr.t('modalShortcutsTitle'), html);
   }
 
+  // =========================================================
+  // 5. REMOVE FROM X MODAL (Single & Sequential Bulk)
+  // =========================================================
+  function openRemoveFromXModal(ids) {
+    const snap = ctx.getSnapshot();
+    if (snap.hubMode !== 'extension') return;
+    const { tr, bookmarks } = snap;
+    const cleanIds = Array.from(new Set((Array.isArray(ids) ? ids : []).map((x) => String(x || '').trim()).filter(Boolean)));
+    if (cleanIds.length === 0) return;
+
+    const isSingle = cleanIds.length === 1;
+    const singleBm = isSingle ? bookmarks.find((b) => b.id === cleanIds[0]) : null;
+    const title = isSingle
+      ? tr.t('xRemoveModalSingleTitle')
+      : tr.t('xRemoveModalBulkTitle', { count: cleanIds.length });
+
+    const previewHtml = singleBm ? `
+      <div class="x-remove-preview">
+        <div class="x-remove-preview-author">@${esc(singleBm.author?.handle || 'unknown')}</div>
+        <div class="x-remove-preview-text">${esc((singleBm.article?.title || singleBm.text || '').slice(0, 160))}${(singleBm.text || '').length > 160 ? '…' : ''}</div>
+      </div>
+    ` : '';
+
+    const html = `
+      <div id="x-remove-confirm-view" class="x-remove-stack">
+        <p class="x-remove-desc">${esc(isSingle ? tr.t('xRemoveSingleDesc') : tr.t('xRemoveBulkDesc', { count: cleanIds.length }))}</p>
+        ${previewHtml}
+        <div id="x-conn-box" class="x-conn-box"></div>
+        <div class="x-checkbox-card">
+          <label class="x-checkbox-row" for="x-keep-local-check">
+            <input id="x-keep-local-check" type="checkbox" checked />
+            <span>${esc(tr.t('xRemoveKeepLocalLabel'))}</span>
+          </label>
+          <div id="x-delete-local-warn" class="x-delete-local-warn hidden">${esc(tr.t('xRemoveDeleteLocalWarn'))}</div>
+        </div>
+        <div class="x-modal-footer">
+          <button id="x-remove-cancel-btn" class="btn-ghost" type="button">${esc(tr.t('xRemoveCancelBtn'))}</button>
+          <button id="x-remove-confirm-btn" class="btn-danger-solid" type="button" disabled>${esc(tr.t('xRemoveConfirmBtn'))}</button>
+        </div>
+      </div>
+
+      <div id="x-remove-progress-view" class="x-remove-stack hidden">
+        <div class="x-progress-wrap">
+          <div id="x-progress-status" class="x-remove-desc"></div>
+          <div class="x-progress-track">
+            <div id="x-progress-fill" class="x-progress-fill"></div>
+          </div>
+          <div class="x-progress-meta mono">
+            <span id="x-progress-counters"></span>
+            <span id="x-progress-pct">0%</span>
+          </div>
+        </div>
+        <div id="x-progress-alert" class="danger-callout hidden"></div>
+        <div id="x-failed-list" class="x-failed-list hidden"></div>
+        <div class="x-modal-footer">
+          <button id="x-job-cancel-btn" class="btn-danger-outline" type="button">${esc(tr.t('xRemoveCancelBtn'))}</button>
+          <button id="x-job-done-btn" class="btn-primary hidden" type="button">${esc(tr.t('xRemoveDoneBtn'))}</button>
+        </div>
+      </div>
+    `;
+
+    openModal(title, html);
+
+    const confirmView = document.getElementById('x-remove-confirm-view');
+    const progressView = document.getElementById('x-remove-progress-view');
+    const connBox = document.getElementById('x-conn-box');
+    const keepCheck = document.getElementById('x-keep-local-check');
+    const deleteWarn = document.getElementById('x-delete-local-warn');
+    const cancelBtn = document.getElementById('x-remove-cancel-btn');
+    const confirmBtn = document.getElementById('x-remove-confirm-btn');
+
+    let connReady = false;
+    mountXConnectionBox(connBox, tr, (ready) => {
+      connReady = ready;
+      if (confirmBtn) confirmBtn.disabled = !connReady;
+    });
+
+    keepCheck.addEventListener('change', () => {
+      deleteWarn.classList.toggle('hidden', keepCheck.checked);
+    });
+
+    cancelBtn.addEventListener('click', () => closeModal());
+
+    confirmBtn.addEventListener('click', async () => {
+      if (!connReady) return;
+      const keepLocal = Boolean(keepCheck.checked);
+
+      confirmView.classList.add('hidden');
+      progressView.classList.remove('hidden');
+      setModalLocked(true);
+
+      const statusEl = document.getElementById('x-progress-status');
+      const fillEl = document.getElementById('x-progress-fill');
+      const countersEl = document.getElementById('x-progress-counters');
+      const pctEl = document.getElementById('x-progress-pct');
+      const alertEl = document.getElementById('x-progress-alert');
+      const failedListEl = document.getElementById('x-failed-list');
+      const jobCancelBtn = document.getElementById('x-job-cancel-btn');
+      const jobDoneBtn = document.getElementById('x-job-done-btn');
+
+      statusEl.textContent = tr.t('xRemoveProgressRunning', { current: 1, total: cleanIds.length });
+      countersEl.textContent = tr.t('xRemoveProgressCounters', { succeeded: 0, failed: 0 });
+      pctEl.textContent = '0%';
+
+      let currentJobId = null;
+      let finished = false;
+
+      const finishUi = async ({ phase, succeeded = 0, failed = 0, total = cleanIds.length, stopReason = null, stopError = null, succeededIds = [], failedItems = [] }) => {
+        if (finished) return;
+        finished = true;
+        if (typeof activeModalCleanup === 'function') {
+          try { activeModalCleanup(); } catch {}
+          activeModalCleanup = null;
+        }
+        setModalLocked(false);
+
+        const pct = total > 0 ? Math.round(((succeeded + failed) / total) * 100) : 100;
+        fillEl.style.width = `${Math.min(100, pct)}%`;
+        fillEl.classList.remove('is-rate-limit', 'is-done', 'is-error');
+        fillEl.classList.add(phase === 'error' ? 'is-error' : 'is-done');
+        pctEl.textContent = `${Math.min(100, pct)}%`;
+        countersEl.textContent = tr.t('xRemoveProgressCounters', { succeeded, failed });
+
+        if (phase === 'cancelled') {
+          statusEl.textContent = tr.t('xRemoveCancelledMsg', { succeeded, total });
+        } else if (phase === 'done') {
+          statusEl.textContent = keepLocal
+            ? tr.t('xRemoveDoneKept', { succeeded, total })
+            : tr.t('xRemoveDoneDeleted', { succeeded, total });
+        } else {
+          statusEl.textContent = keepLocal
+            ? tr.t('xRemoveDoneKept', { succeeded, total })
+            : tr.t('xRemoveDoneDeleted', { succeeded, total });
+        }
+
+        if (stopReason && stopReason !== 'CANCELLED') {
+          alertEl.textContent = formatXError(stopReason, stopError, tr);
+          alertEl.classList.remove('hidden');
+        }
+
+        if (Array.isArray(failedItems) && failedItems.length > 0) {
+          failedListEl.innerHTML = failedItems
+            .map((it) => `<div><span class="mono">#${esc(it.id)}</span>: ${esc(it.error || it.code)}</div>`)
+            .join('');
+          failedListEl.classList.remove('hidden');
+        }
+
+        jobCancelBtn.classList.add('hidden');
+        jobDoneBtn.classList.remove('hidden');
+
+        if (typeof ctx.onXRemoveFinished === 'function') {
+          await ctx.onXRemoveFinished({ succeededIds, keepLocal, allCleared: false });
+        }
+        if (succeeded > 0) {
+          ctx.showToast(tr.t('toastRemovedFromX', { count: succeeded }), 'ok');
+        }
+      };
+
+      const onProgressMsg = (msg) => {
+        if (!msg || msg.type !== 'X_DELETE_PROGRESS') return;
+        if (currentJobId && msg.jobId !== currentJobId) return;
+
+        const total = Number(msg.total) || cleanIds.length;
+        const processed = Number(msg.processed) || 0;
+        const succeeded = Number(msg.succeeded) || 0;
+        const failed = Number(msg.failed) || 0;
+        const pct = total > 0 ? Math.round((processed / total) * 100) : 0;
+
+        fillEl.style.width = `${Math.min(100, pct)}%`;
+        pctEl.textContent = `${Math.min(100, pct)}%`;
+        countersEl.textContent = tr.t('xRemoveProgressCounters', { succeeded, failed });
+
+        if (msg.phase === 'rate_limited') {
+          fillEl.classList.add('is-rate-limit');
+          statusEl.textContent = tr.t('xRemoveProgressRateLimit', { seconds: msg.waitSeconds || 1 });
+        } else if (msg.phase === 'running') {
+          fillEl.classList.remove('is-rate-limit');
+          statusEl.textContent = tr.t('xRemoveProgressRunning', {
+            current: Math.min(processed + 1, total),
+            total
+          });
+        } else if (msg.phase === 'done' || msg.phase === 'cancelled' || msg.phase === 'error') {
+          void finishUi(msg);
+        }
+      };
+
+      if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
+        chrome.runtime.onMessage.addListener(onProgressMsg);
+        activeModalCleanup = () => {
+          try { chrome.runtime.onMessage.removeListener(onProgressMsg); } catch {}
+        };
+      }
+
+      jobCancelBtn.addEventListener('click', async () => {
+        jobCancelBtn.disabled = true;
+        jobCancelBtn.textContent = tr.t('xRemoveCancelling');
+        await sendExtMessage({ type: 'CANCEL_X_DELETE' });
+      });
+
+      jobDoneBtn.addEventListener('click', () => closeModal(true));
+
+      const startRes = await sendExtMessage({
+        type: 'START_X_DELETE_IDS',
+        ids: cleanIds,
+        keepLocal
+      });
+
+      if (!startRes || !startRes.ok) {
+        await finishUi({
+          phase: 'error',
+          succeeded: 0,
+          failed: 0,
+          total: cleanIds.length,
+          stopReason: startRes?.code || 'START_FAILED',
+          stopError: startRes?.error || 'Could not start removal job.',
+          succeededIds: [],
+          failedItems: []
+        });
+        return;
+      }
+
+      currentJobId = startRes.jobId;
+    });
+  }
+
+  // =========================================================
+  // 6. CLEAR ALL ON X MODAL (Double Confirmation)
+  // =========================================================
+  function openClearAllOnXModal() {
+    const snap = ctx.getSnapshot();
+    if (snap.hubMode !== 'extension') return;
+    const { tr } = snap;
+    const confirmWord = tr.t('xClearAllConfirmWord');
+
+    const html = `
+      <div class="x-remove-stack">
+        <div class="danger-callout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>${esc(tr.t('xClearAllWarning'))}</span>
+        </div>
+
+        <div id="x-clear-conn-box" class="x-conn-box"></div>
+
+        <div class="x-checkbox-card">
+          <label class="x-checkbox-row" for="x-clear-keep-local">
+            <input id="x-clear-keep-local" type="checkbox" checked />
+            <span>${esc(tr.t('xClearAllKeepLocalLabel'))}</span>
+          </label>
+          <div id="x-clear-delete-warn" class="x-delete-local-warn hidden">${esc(tr.t('xClearAllDeleteLocalWarn'))}</div>
+        </div>
+
+        <div class="x-confirm-word-box">
+          <label for="x-clear-word-input">${esc(tr.t('xClearAllConfirmPrompt', { word: confirmWord }))}</label>
+          <input id="x-clear-word-input" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(confirmWord)}" />
+        </div>
+
+        <div id="x-clear-status" class="x-remove-desc hidden"></div>
+        <div id="x-clear-error" class="danger-callout hidden"></div>
+
+        <div class="x-modal-footer">
+          <button id="x-clear-cancel-btn" class="btn-ghost" type="button">${esc(tr.t('xRemoveCancelBtn'))}</button>
+          <button id="x-clear-confirm-btn" class="btn-danger-solid" type="button" disabled>${esc(tr.t('xClearAllConfirmBtn'))}</button>
+          <button id="x-clear-done-btn" class="btn-primary hidden" type="button">${esc(tr.t('xRemoveDoneBtn'))}</button>
+        </div>
+      </div>
+    `;
+
+    openModal(tr.t('xClearAllModalTitle'), html);
+
+    const connBox = document.getElementById('x-clear-conn-box');
+    const keepCheck = document.getElementById('x-clear-keep-local');
+    const deleteWarn = document.getElementById('x-clear-delete-warn');
+    const wordInput = document.getElementById('x-clear-word-input');
+    const statusEl = document.getElementById('x-clear-status');
+    const errorEl = document.getElementById('x-clear-error');
+    const cancelBtn = document.getElementById('x-clear-cancel-btn');
+    const confirmBtn = document.getElementById('x-clear-confirm-btn');
+    const doneBtn = document.getElementById('x-clear-done-btn');
+
+    let connReady = false;
+
+    function syncConfirmEnabled() {
+      const val = wordInput.value.trim().toUpperCase();
+      const wordOk = val === 'CLEAR' || val === 'LIMPAR' || val === confirmWord.toUpperCase();
+      confirmBtn.disabled = !(connReady && wordOk);
+    }
+
+    mountXConnectionBox(connBox, tr, (ready) => {
+      connReady = ready;
+      syncConfirmEnabled();
+    });
+
+    keepCheck.addEventListener('change', () => {
+      deleteWarn.classList.toggle('hidden', keepCheck.checked);
+    });
+    wordInput.addEventListener('input', syncConfirmEnabled);
+    cancelBtn.addEventListener('click', () => closeModal());
+    doneBtn.addEventListener('click', () => closeModal(true));
+
+    confirmBtn.addEventListener('click', async () => {
+      if (confirmBtn.disabled) return;
+      const keepLocal = Boolean(keepCheck.checked);
+      setModalLocked(true);
+      confirmBtn.disabled = true;
+      cancelBtn.disabled = true;
+      wordInput.disabled = true;
+      keepCheck.disabled = true;
+      errorEl.classList.add('hidden');
+      statusEl.textContent = tr.t('xClearAllRunning');
+      statusEl.classList.remove('hidden');
+
+      const res = await sendExtMessage({
+        type: 'START_X_DELETE_ALL',
+        keepLocal,
+        confirmToken: 'CONFIRM_CLEAR_ALL_X'
+      });
+
+      setModalLocked(false);
+
+      if (!res || !res.ok) {
+        statusEl.classList.add('hidden');
+        errorEl.textContent = formatXError(res?.code, res?.error, tr);
+        errorEl.classList.remove('hidden');
+        cancelBtn.disabled = false;
+        wordInput.disabled = false;
+        keepCheck.disabled = false;
+        syncConfirmEnabled();
+        return;
+      }
+
+      statusEl.textContent = keepLocal
+        ? tr.t('xClearAllDoneKept', { count: res.localAffected ?? 0 })
+        : tr.t('xClearAllDoneDeleted', { count: res.localAffected ?? 0 });
+      cancelBtn.classList.add('hidden');
+      confirmBtn.classList.add('hidden');
+      doneBtn.classList.remove('hidden');
+
+      if (typeof ctx.onXRemoveFinished === 'function') {
+        await ctx.onXRemoveFinished({ allCleared: true, keepLocal });
+      }
+      ctx.showToast(tr.t('toastClearedAllX'), 'ok');
+    });
+  }
+
   return {
     openStatsModal,
     openImportExportModal,
     openCategoriesModal,
     openShortcutsModal,
+    openRemoveFromXModal,
+    openClearAllOnXModal,
     closeModal
   };
 }

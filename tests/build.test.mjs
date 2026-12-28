@@ -30,6 +30,8 @@ test('build-dist produces valid MV3 extension, static Web Demo, and ZIP archive'
   assert.ok(fs.existsSync(path.join(extDir, 'popup.html')));
   assert.ok(fs.existsSync(path.join(extDir, 'core', 'parser.js')));
   assert.ok(fs.existsSync(path.join(extDir, 'ui', 'app.js')));
+  assert.ok(fs.existsSync(path.join(extDir, 'x-delete-queue.js')));
+  assert.ok(!fs.existsSync(path.join(webDir, 'x-delete-queue.js')), 'Extension delete queue should not ship in Web Demo');
 
   // Verify strict MV3 CSP compliance: zero inline scripts or inline onclick handlers
   for (const htmlFile of [

@@ -147,6 +147,40 @@ export const BookmarksDB = {
     return items.length;
   },
 
+  async deleteBookmarks(ids) {
+    const cleanIds = Array.from(new Set((Array.isArray(ids) ? ids : []).map((x) => String(x || '').trim()).filter(Boolean)));
+    if (cleanIds.length === 0) {
+      return { deleted: 0, total: await this.countBookmarks() };
+    }
+    const db = await openDB();
+    const tx = db.transaction([STORE_BOOKMARKS, STORE_STATE, STORE_META], 'readwrite');
+    const bmStore = tx.objectStore(STORE_BOOKMARKS);
+    const stStore = tx.objectStore(STORE_STATE);
+    const metaStore = tx.objectStore(STORE_META);
+
+    let deleted = 0;
+    for (const id of cleanIds) {
+      const existing = await reqPromise(bmStore.get(id));
+      if (existing) {
+        bmStore.delete(id);
+        deleted++;
+      }
+      stStore.delete(id);
+    }
+
+    const total = await reqPromise(bmStore.count());
+    const prevStats = await reqPromise(metaStore.get('capture_stats'));
+    if (prevStats && prevStats.value) {
+      metaStore.put({
+        key: 'capture_stats',
+        value: { ...prevStats.value, totalCaptured: total }
+      });
+    }
+
+    await txDone(tx);
+    return { deleted, total };
+  },
+
   async getAllState() {
     const db = await openDB();
     const tx = db.transaction(STORE_STATE, 'readonly');
@@ -225,6 +259,10 @@ export const BookmarksDB = {
       if (Array.isArray(entry.tags) && entry.tags.length) {
         clean.tags = Array.from(new Set([...(prev.tags || []), ...entry.tags.map((t) => String(t).trim()).filter(Boolean)]));
       }
+      if (entry.removed_from_x ?? prev.removed_from_x) {
+        clean.removed_from_x = true;
+        clean.removed_from_x_at = entry.removed_from_x_at || prev.removed_from_x_at || clean.updated_at;
+      }
       store.put(clean);
       count++;
     }
@@ -284,15 +322,18 @@ export const BookmarksDB = {
     ]);
     let readCount = 0;
     let archivedCount = 0;
+    let removedFromXCount = 0;
     for (const b of bookmarks) {
       const st = stateMap[b.id];
       if (st?.read) readCount++;
       if (st?.archived) archivedCount++;
+      if (st?.removed_from_x) removedFromXCount++;
     }
     return {
       total: bookmarks.length,
       readCount,
       unreadCount: Math.max(0, bookmarks.length - readCount - archivedCount),
+      removedFromXCount,
       lastCapturedAt: captureStats?.lastCapturedAt || null,
       hookReadyAt: hookStatus?.lastReadyAt || null
     };

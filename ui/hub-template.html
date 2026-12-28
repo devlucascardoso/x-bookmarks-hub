@@ -235,6 +235,7 @@
           <span id="bulk-count" class="mono">0 selected</span>
           <button id="bulk-select-visible" class="text-btn" type="button" data-i18n="bulkSelectVisible">Select loaded</button>
           <button id="bulk-select-all" class="text-btn" type="button" data-i18n="bulkSelectAll">Select all filtered</button>
+          <button id="bulk-clear-all-x-btn" class="text-btn text-btn-danger ext-only" type="button" data-i18n="clearAllXBtn">Clear all on X…</button>
         </div>
         <div class="bulk-actions">
           <button class="btn-sm" data-bulk="read" type="button" data-i18n="bulkMarkRead">✓ Read</button>
@@ -244,6 +245,7 @@
           <select id="bulk-category-select" class="select-mini" aria-label="Move category in bulk">
             <option value="" data-i18n="bulkMoveCategory">Move category...</option>
           </select>
+          <button id="bulk-remove-x-btn" class="btn-sm btn-danger-outline ext-only" data-bulk="remove-x" type="button" data-i18n="bulkRemoveFromX">Remove from X</button>
           <button id="bulk-cancel-btn" class="btn-sm btn-danger-ghost" type="button" data-i18n="bulkCancel">Cancel</button>
         </div>
       </div>
@@ -275,6 +277,10 @@
           <button id="reader-archive-btn" class="action-chip" data-i18n-title="shortcutArchive" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
             <span data-i18n="readerArchive">Archive</span>
+          </button>
+          <button id="reader-unbookmark-btn" class="action-chip action-danger ext-only" data-i18n-title="readerRemoveFromXTitle" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
+            <span id="reader-unbookmark-label" data-i18n="readerRemoveFromX">Remove from X</span>
           </button>
           <a id="reader-x-link" class="action-chip action-x" target="_blank" rel="noopener noreferrer" data-i18n-title="shortcutOpenX">
             <span data-i18n="readerOpenX">Open on X</span>

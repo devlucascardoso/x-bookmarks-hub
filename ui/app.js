@@ -117,6 +117,8 @@ const els = {
   bulkBar: $('bulk-bar'),
   bulkCount: $('bulk-count'),
   bulkCategorySelect: $('bulk-category-select'),
+  bulkRemoveXBtn: $('bulk-remove-x-btn'),
+  bulkClearAllXBtn: $('bulk-clear-all-x-btn'),
 
   readerBackdrop: $('reader-backdrop'),
   readerDrawer: $('reader-drawer'),
@@ -124,6 +126,8 @@ const els = {
   readerReadBtn: $('reader-read-btn'),
   readerFavBtn: $('reader-fav-btn'),
   readerArchiveBtn: $('reader-archive-btn'),
+  readerUnbookmarkBtn: $('reader-unbookmark-btn'),
+  readerUnbookmarkLabel: $('reader-unbookmark-label'),
   readerXLink: $('reader-x-link'),
   readerBody: $('reader-body'),
 
@@ -303,6 +307,7 @@ function computeFiltered() {
     if (f.status === 'favorites' && !isFav) continue;
     if (f.status === 'notes' && !hasNote) continue;
     if (f.status === 'archived' && !isArchived) continue;
+    if (f.status === 'removed_from_x' && !st.removed_from_x) continue;
 
     // Category
     if (f.category && getEffectiveCategoryId(b) !== f.category) continue;
@@ -386,7 +391,7 @@ function computeFiltered() {
 // =========================================================
 function renderSidebar() {
   const tr = state.tr;
-  let totalActive = 0, unread = 0, read = 0, favs = 0, notes = 0, archived = 0;
+  let totalActive = 0, unread = 0, read = 0, favs = 0, notes = 0, archived = 0, removedFromX = 0;
   const catCounts = new Map();
   const tagCounts = new Map();
   const customTagCounts = new Map();
@@ -405,6 +410,7 @@ function renderSidebar() {
     }
     if (st.favorite) favs++;
     if (st.note && st.note.trim()) notes++;
+    if (st.removed_from_x) removedFromX++;
 
     if (!isArch) {
       const cid = getEffectiveCategoryId(b);
@@ -441,6 +447,9 @@ function renderSidebar() {
     ['notes', tr.t('statusNotes'), notes],
     ['archived', tr.t('statusArchived'), archived]
   ];
+  if (removedFromX > 0 || state.filters.status === 'removed_from_x') {
+    statuses.push(['removed_from_x', tr.t('statusRemovedFromX'), removedFromX]);
+  }
   els.statusNav.innerHTML = statuses.map(([key, label, cnt]) => `
     <button type="button" class="nav-item ${state.filters.status === key ? 'active' : ''}" data-status="${key}">
       <span class="nav-item-left"><span class="nav-item-label">${esc(label)}</span></span>
@@ -562,6 +571,7 @@ function renderCardHtml(b, terms) {
         </div>
         <div class="compact-snippet">${highlightText(b.article?.title || b.text.slice(0, 160), terms, false)}</div>
         <div class="compact-meta">
+          ${st.removed_from_x ? `<span class="removed-x-pill">${esc(state.tr.t('badgeRemovedFromX'))}</span>` : ''}
           <span class="cat-pill" style="--cat-color:${safeColor(cat?.color)}">${esc(catName)}</span>
           <span class="mono">${esc(formatDateShort(b.created_at, state.lang))}</span>
         </div>
@@ -593,6 +603,7 @@ function renderCardHtml(b, terms) {
             <span class="cat-dot" style="background:${safeColor(cat?.color)}"></span>
             ${esc(catName)}
           </span>
+          ${st.removed_from_x ? `<span class="removed-x-pill">${esc(state.tr.t('badgeRemovedFromX'))}</span>` : ''}
         </div>
       </div>
 
@@ -722,6 +733,9 @@ function updateBulkBar() {
   els.bulkToggleBtn.classList.toggle('active', state.bulkMode);
   els.bulkBar.classList.toggle('hidden', !state.bulkMode);
   els.bulkCount.textContent = state.tr.t('bulkSelected', { count: state.selectedIds.size });
+  if (els.bulkRemoveXBtn) {
+    els.bulkRemoveXBtn.disabled = state.selectedIds.size === 0;
+  }
 }
 
 // =========================================================
@@ -739,6 +753,14 @@ function openReader(id) {
   els.readerReadBtn.classList.toggle('is-active', Boolean(st.read));
   els.readerFavBtn.classList.toggle('is-fav', Boolean(st.favorite));
   els.readerArchiveBtn.classList.toggle('is-active', Boolean(st.archived));
+  if (els.readerUnbookmarkBtn) {
+    els.readerUnbookmarkBtn.classList.toggle('is-removed-x', Boolean(st.removed_from_x));
+    if (els.readerUnbookmarkLabel) {
+      els.readerUnbookmarkLabel.textContent = st.removed_from_x
+        ? state.tr.t('readerRemovedFromX')
+        : state.tr.t('readerRemoveFromX');
+    }
+  }
 
   const safeX = safeHttpUrl(b.url);
   els.readerXLink.href = safeX || 'https://x.com';
@@ -759,6 +781,12 @@ function openReader(id) {
           <div class="reader-date-meta">@${esc(b.author?.handle || 'unknown')} · ${esc(formatDateShort(b.created_at, state.lang))}${b.is_note_tweet ? ` · ${esc(state.tr.t('readerLongPost'))}` : ''}</div>
         </div>
       </div>
+
+      ${st.removed_from_x ? `
+        <div class="reader-removed-banner">
+          <span>${esc(state.tr.t('badgeRemovedFromX'))}${st.removed_from_x_at ? ` · ${esc(formatDateShort(st.removed_from_x_at, state.lang))}` : ''}</span>
+        </div>
+      ` : ''}
 
       ${b.article?.title ? `
         <div class="reader-article-card">
@@ -1029,6 +1057,25 @@ const modals = createModalControllers({
     state.filters.author = handle;
     els.authorInput.value = `@${handle}`;
     refreshAll(true);
+  },
+  onXRemoveFinished: async ({ succeededIds = [], keepLocal = true, allCleared = false } = {}) => {
+    if (allCleared) {
+      state.selectedIds.clear();
+    } else if (Array.isArray(succeededIds)) {
+      for (const id of succeededIds) state.selectedIds.delete(id);
+    }
+    const prevReaderId = state.readerId;
+    await reloadFromStorage();
+    updateBulkBar();
+    notifyExtensionBadge(state.bookmarks.length);
+    if (prevReaderId) {
+      const stillExists = state.bookmarks.some((b) => b.id === prevReaderId);
+      if (!stillExists || (!keepLocal && (allCleared || succeededIds.includes(prevReaderId)))) {
+        closeReader();
+      } else {
+        openReader(prevReaderId);
+      }
+    }
   }
 });
 
@@ -1246,12 +1293,23 @@ function bindEvents() {
     updateBulkBar();
     renderFeed(false);
   });
+  els.bulkClearAllXBtn?.addEventListener('click', () => {
+    if (HUB_MODE === 'extension') {
+      modals.openClearAllOnXModal();
+    }
+  });
 
   els.bulkBar.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-bulk]');
     if (!btn || state.selectedIds.size === 0) return;
     const ids = [...state.selectedIds];
     const act = btn.dataset.bulk;
+    if (act === 'remove-x') {
+      if (HUB_MODE === 'extension') {
+        modals.openRemoveFromXModal(ids);
+      }
+      return;
+    }
     let patch = null;
     if (act === 'read') patch = { read: true };
     else if (act === 'unread') patch = { read: false };
@@ -1352,9 +1410,13 @@ function bindEvents() {
     await mutateState(state.readerId, { archived: !prev.archived });
     closeReader();
   });
+  els.readerUnbookmarkBtn?.addEventListener('click', () => {
+    if (HUB_MODE !== 'extension' || !state.readerId) return;
+    modals.openRemoveFromXModal([state.readerId]);
+  });
 
   // Modal & Lightbox close
-  $('modal-close-btn').addEventListener('click', modals.closeModal);
+  $('modal-close-btn').addEventListener('click', () => modals.closeModal());
   $('modal-backdrop').addEventListener('click', (e) => {
     if (e.target.id === 'modal-backdrop') modals.closeModal();
   });
@@ -1396,9 +1458,14 @@ function bindEvents() {
   if (HUB_MODE === 'extension' && typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
     chrome.runtime.onMessage.addListener((msg) => {
       if (msg && msg.type === 'DB_UPDATED') {
+        const prevReaderId = state.readerId;
         void reloadFromStorage().then(() => {
           if (msg.added > 0) {
             showToast(state.tr.t('toastCaptured', { added: msg.added, total: msg.total }), 'ok');
+          }
+          if (prevReaderId) {
+            if (state.bookmarks.some((b) => b.id === prevReaderId)) openReader(prevReaderId);
+            else closeReader();
           }
         });
       }

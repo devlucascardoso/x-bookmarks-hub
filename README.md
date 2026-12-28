@@ -44,6 +44,7 @@ flowchart LR
 - **Instant Multi-Term Search:** Accent-insensitive full-text search (`/`) with XSS-safe `<mark>` highlighting across tweet text, long posts (`note_tweet`), X Articles, quoted tweets, links, authors, and personal notes.
 - **Editable Dev-First Categories:** Comes preconfigured with 7 dev-first categories (`AI & Agents`, `Dev & Engineering`, `Frontend & UI/UX`, `Tools & Resources`, `Product, SaaS & Growth`, `Career & Learning`, `Media, Essays & Culture`) + full CRUD modal to create, rename, recolor, define keyword/domain rules, delete, and re-run auto-classification without overwriting manual overrides.
 - **Rich Triage & Reader Drawer:** Cards + Compact List views, bulk actions, Read / Favorite / Archive status, custom tags, auto-saved notes, inline video/GIF playback, photo lightbox, statistics dashboard, and keyboard navigation (`←/→`, `r`, `f`, `e`, `x`, `Esc`, `?`).
+- **On-Demand Removal from X (Extension):** Unbookmark a single post in the reader, remove selected posts in bulk (sequential queue with randomized jitter, automatic rate-limit pause, and cancellation), or clear all bookmarks on X (with double confirmation) — all through your signed-in `x.com` tab while keeping `"permissions": []`. Local Hub copies are preserved by default with a `Removed from X` badge and triage filter (or optionally deleted locally too).
 - **Bilingual UI (`EN / PT-BR`):** Auto-detects browser locale with an instant one-click header toggle, plus Dark & Light themes.
 - **Portable Exports:** Export full backups (`.json`), clean bookmarks-only (`.json`), or filtered Markdown digests (`.md`).
 
@@ -89,9 +90,10 @@ x-bookmarks-hub/
 │   └── app.js             # Main Bookmarks Hub controller (zero inline handlers)
 ├── extension/             # Chromium Manifest V3 target (permissions: [])
 │   ├── manifest.json
-│   ├── main-hook.js       # world: MAIN passive fetch/XHR observer
-│   ├── content-bridge.js  # world: ISOLATED postMessage validator
-│   ├── background.js      # ES Module Service Worker owning IndexedDB writes & badge
+│   ├── main-hook.js       # world: MAIN passive observer + on-demand X GraphQL delete
+│   ├── content-bridge.js  # world: ISOLATED bidirectional postMessage bridge
+│   ├── background.js      # ES Module Service Worker owning IndexedDB, badge & delete jobs
+│   ├── x-delete-queue.js  # Sequential rate-limit-aware batch removal queue
 │   ├── popup.{html,css,js}
 │   └── icons/
 ├── web/
