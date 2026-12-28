@@ -54,7 +54,7 @@ flowchart LR
 
 ### Option 1 — Install MV3 Extension (Chrome / Brave / Edge)
 
-1. Download `x-bookmarks-hub-extension-v0.1.0.zip` from **GitHub Releases** (or build from source with `npm run build`).
+1. Download `x-bookmarks-hub-extension-v0.2.0.zip` from **GitHub Releases** (or build from source with `npm run build`).
 2. Extract the archive.
 3. Open `chrome://extensions` (or `brave://extensions` / `edge://extensions`), enable **Developer mode**, click **Load unpacked**, and select the extracted folder (`dist/extension/`).
 4. Open [x.com/i/bookmarks](https://x.com/i/bookmarks) and scroll — the badge counter updates automatically. Click the extension icon → **Open Bookmarks Hub**.
@@ -117,7 +117,7 @@ Requires **Node.js 20+** (zero `npm install` needed!).
 # Run unit & build integrity tests
 npm test
 
-# Build dist/extension/, dist/web/, and dist/x-bookmarks-hub-extension-v0.1.0.zip
+# Build dist/extension/, dist/web/, and dist/x-bookmarks-hub-extension-v0.2.0.zip
 npm run build
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "x-bookmarks-hub",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local-first, zero-dependency X (Twitter) Bookmarks organizer — MV3 browser extension (CSP-proof passive capture) + static Web Demo.",
   "type": "module",
   "license": "MIT",

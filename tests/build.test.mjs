@@ -13,11 +13,13 @@ test('build-dist produces valid MV3 extension, static Web Demo, and ZIP archive'
 
   const extDir = path.join(ROOT, 'dist', 'extension');
   const webDir = path.join(ROOT, 'dist', 'web');
-  const zipPath = path.join(ROOT, 'dist', 'x-bookmarks-hub-extension-v0.1.0.zip');
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const zipPath = path.join(ROOT, 'dist', `x-bookmarks-hub-extension-v${pkg.version}.zip`);
 
   // Verify manifest.json invariants
   const manifest = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.version, pkg.version);
   assert.deepEqual(manifest.permissions, []);
   assert.equal(manifest.content_scripts.length, 2);
   assert.equal(manifest.content_scripts[0].world, 'MAIN');
