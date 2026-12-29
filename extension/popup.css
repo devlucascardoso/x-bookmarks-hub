@@ -1,52 +1,82 @@
-/* verso — Extension Popup (Phase 1 token bridge; full redesign in Phase 3) */
-*, *::before, *::after { box-sizing: border-box; }
+/* verso — Extension Popup (Light-first + Warm Graphite Dark) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   width: 336px;
-  background: var(--bg-canvas);
+  background: var(--bg-surface);
   color: var(--ink-1);
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+.hidden {
+  display: none !important;
 }
 
 .popup-shell {
-  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
+/* Header with subtle allowed oklab-soft stage wash + bottom hairline */
 .popup-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  padding: 14px 16px 13px;
+  background-color: var(--bg-canvas);
+  background-image: var(--stage-oklab-soft);
+  border-bottom: 1px solid var(--line-divider);
 }
 
 .popup-brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .popup-logo {
+  width: 28px;
+  height: 28px;
   border-radius: 7px;
   display: block;
+  flex-shrink: 0;
+}
+
+.popup-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.popup-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
 }
 
 .popup-brand h1 {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
+  line-height: 1;
   font-weight: 600;
   letter-spacing: -0.05em;
+  color: var(--ink-1);
+}
+
+.popup-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
 }
 
 .popup-status {
@@ -54,8 +84,8 @@ body {
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: var(--ink-3);
-  margin-top: 1px;
+  line-height: 1.25;
+  color: var(--ink-2);
 }
 
 .status-dot {
@@ -63,29 +93,58 @@ body {
   height: 6px;
   border-radius: 50%;
   background: var(--ok-dot);
+  flex-shrink: 0;
 }
 .status-dot.is-idle {
   background: var(--warn-dot);
 }
 
-.lang-chip {
-  background: var(--bg-surface);
-  border: 1px solid var(--line-border);
-  color: var(--ink-2);
+.popup-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.header-chip {
+  height: 26px;
+  padding: 0 9px;
   border-radius: var(--radius-pill);
-  padding: 4px 9px;
+  border: 1px solid var(--line-border);
+  background: var(--bg-surface);
+  color: var(--ink-2);
   font-size: 11px;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: border-color var(--dur-hover) ease, color var(--dur-hover) ease, background var(--dur-hover) ease, transform 80ms ease;
 }
-.lang-chip:hover {
+.header-chip:hover {
   border-color: var(--line-hover);
   color: var(--ink-1);
 }
+.header-chip:active {
+  transform: scale(0.96);
+}
+.header-chip-icon {
+  width: 26px;
+  padding: 0;
+}
 
+.popup-body {
+  padding: 14px 16px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-surface);
+}
+
+/* 3 real metrics (Saved, Unread, Read) */
 .metrics-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
@@ -93,25 +152,30 @@ body {
   background: var(--bg-fill-1);
   border: 1px solid var(--line-divider);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 10px 8px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2px;
+  text-align: center;
 }
 
 .metric-val {
-  font-size: 19px;
+  font-size: 18px;
+  line-height: 1.2;
   font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--ink-1);
 }
 
 .metric-lbl {
   font-size: 11px;
+  font-weight: 500;
   color: var(--ink-3);
 }
 
 .last-sync {
-  margin: -4px 0 0;
+  margin: -2px 0 0;
   font-size: 11.5px;
   color: var(--ink-3);
   text-align: center;
@@ -132,8 +196,7 @@ body {
 button {
   font: inherit;
   cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: background var(--dur-hover) ease, border-color var(--dur-hover) ease, transform 80ms ease;
+  transition: background var(--dur-hover) ease, border-color var(--dur-hover) ease, color var(--dur-hover) ease, transform 80ms ease;
 }
 button:active {
   transform: scale(0.98);
@@ -145,11 +208,13 @@ button:active {
   justify-content: center;
   gap: 7px;
   width: 100%;
-  padding: 9px 14px;
+  height: 38px;
+  padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--accent-bg);
   color: var(--accent-ink);
+  font-size: 13px;
   font-weight: 500;
 }
 .btn-primary:hover {
@@ -157,7 +222,9 @@ button:active {
 }
 
 .btn-secondary {
-  padding: 7px 10px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
   background: var(--bg-surface);
   border: 1px solid var(--line-border);
   color: var(--ink-1);
@@ -172,26 +239,30 @@ button:active {
   border-color: var(--line-hover);
 }
 
-.btn-ghost {
+.btn-quiet {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 7px 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
   background: transparent;
   border: 1px solid var(--line-divider);
   color: var(--ink-2);
   font-size: 12px;
+  font-weight: 500;
 }
-.btn-ghost:hover {
+.btn-quiet:hover {
   color: var(--ink-1);
-  border-color: var(--line-border);
   background: var(--bg-fill-1);
+  border-color: var(--line-border);
 }
 
 .popup-footer {
   border-top: 1px solid var(--line-divider);
-  padding-top: 9px;
+  padding-top: 10px;
   text-align: center;
   font-size: 11px;
   color: var(--ink-3);

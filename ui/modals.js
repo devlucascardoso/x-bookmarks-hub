@@ -269,7 +269,7 @@ export function createModalControllers(ctx) {
 
     const html = `
       <div id="import-dropzone" class="import-dropzone" tabindex="0" role="button">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="17 8 12 3 7 8"/>
           <line x1="12" y1="3" x2="12" y2="15"/>
@@ -281,7 +281,7 @@ export function createModalControllers(ctx) {
       </div>
 
       <div class="privacy-callout">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
         <span>${esc(tr.t('importPrivacyNote'))}</span>
@@ -660,6 +660,8 @@ export function createModalControllers(ctx) {
     const { tr } = ctx.getSnapshot();
     const rows = [
       ['/', tr.t('shortcutSearch')],
+      ['j / k', tr.t('shortcutFeedNav')],
+      ['Enter', tr.t('shortcutFeedOpen')],
       ['← / →', tr.t('shortcutNav')],
       ['r', tr.t('shortcutRead')],
       ['f', tr.t('shortcutFav')],
@@ -700,10 +702,18 @@ export function createModalControllers(ctx) {
         <div class="x-remove-preview-author">@${esc(singleBm.author?.handle || 'unknown')}</div>
         <div class="x-remove-preview-text">${esc((singleBm.article?.title || singleBm.text || '').slice(0, 160))}${(singleBm.text || '').length > 160 ? '…' : ''}</div>
       </div>
-    ` : '';
+    ` : `
+      <div class="x-remove-preview">
+        <div class="x-remove-preview-text tabular-nums">${esc(tr.t('xBulkAffectedSummary', { count: cleanIds.length }))}</div>
+      </div>
+    `;
 
     const html = `
       <div id="x-remove-confirm-view" class="x-remove-stack">
+        <div class="x-danger-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>${esc(tr.t('xDangerBadge'))}</span>
+        </div>
         <p class="x-remove-desc">${esc(isSingle ? tr.t('xRemoveSingleDesc') : tr.t('xRemoveBulkDesc', { count: cleanIds.length }))}</p>
         ${previewHtml}
         <div id="x-conn-box" class="x-conn-box"></div>
@@ -715,7 +725,7 @@ export function createModalControllers(ctx) {
           <div id="x-delete-local-warn" class="x-delete-local-warn hidden">${esc(tr.t('xRemoveDeleteLocalWarn'))}</div>
         </div>
         <div class="x-modal-footer">
-          <button id="x-remove-cancel-btn" class="btn-ghost" type="button">${esc(tr.t('xRemoveCancelBtn'))}</button>
+          <button id="x-remove-cancel-btn" class="btn-pill-ghost" type="button">${esc(tr.t('xRemoveCancelBtn'))}</button>
           <button id="x-remove-confirm-btn" class="btn-danger-solid" type="button" disabled>${esc(tr.t('xRemoveConfirmBtn'))}</button>
         </div>
       </div>
@@ -915,8 +925,12 @@ export function createModalControllers(ctx) {
 
     const html = `
       <div class="x-remove-stack">
+        <div class="x-danger-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>${esc(tr.t('xDangerBadge'))}</span>
+        </div>
         <div class="danger-callout">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <span>${esc(tr.t('xClearAllWarning'))}</span>
         </div>
 
@@ -939,7 +953,7 @@ export function createModalControllers(ctx) {
         <div id="x-clear-error" class="danger-callout hidden"></div>
 
         <div class="x-modal-footer">
-          <button id="x-clear-cancel-btn" class="btn-ghost" type="button">${esc(tr.t('xRemoveCancelBtn'))}</button>
+          <button id="x-clear-cancel-btn" class="btn-pill-ghost" type="button">${esc(tr.t('xRemoveCancelBtn'))}</button>
           <button id="x-clear-confirm-btn" class="btn-danger-solid" type="button" disabled>${esc(tr.t('xClearAllConfirmBtn'))}</button>
           <button id="x-clear-done-btn" class="btn-primary hidden" type="button">${esc(tr.t('xRemoveDoneBtn'))}</button>
         </div>

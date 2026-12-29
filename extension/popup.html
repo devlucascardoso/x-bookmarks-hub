@@ -12,55 +12,71 @@
   <div class="popup-shell">
     <header class="popup-header">
       <div class="popup-brand">
-        <img src="icons/icon-32.png" alt="" width="28" height="28" class="popup-logo" />
-        <div>
-          <h1 id="p-title">verso</h1>
+        <img src="icons/icon-48.png" alt="" width="28" height="28" class="popup-logo" />
+        <div class="popup-brand-text">
+          <div class="popup-lockup">
+            <h1 id="p-title">verso</h1>
+            <span id="p-brand-sub" class="popup-sub">for X</span>
+          </div>
           <div class="popup-status">
-            <span class="status-dot"></span>
-            <span id="p-status">Passive capture ready</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="p-status">Passive capture active</span>
           </div>
         </div>
       </div>
-      <button id="p-lang-btn" class="lang-chip" type="button" title="EN / PT-BR">EN</button>
+
+      <div class="popup-header-controls">
+        <button id="p-theme-btn" class="header-chip header-chip-icon" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="p-icon-sun" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="p-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="p-lang-btn" class="header-chip tabular-nums" type="button" title="EN / PT-BR">EN</button>
+      </div>
     </header>
 
-    <section class="metrics-grid">
-      <div class="metric-box">
-        <span id="p-total-val" class="metric-val mono">0</span>
-        <span id="p-total-label" class="metric-lbl">Captured</span>
-      </div>
-      <div class="metric-box">
-        <span id="p-unread-val" class="metric-val mono">0</span>
-        <span id="p-unread-label" class="metric-lbl">Unread</span>
-      </div>
-    </section>
+    <div class="popup-body">
+      <section class="metrics-grid" aria-label="Library summary">
+        <div class="metric-box">
+          <span id="p-total-val" class="metric-val tabular-nums">0</span>
+          <span id="p-total-label" class="metric-lbl">Saved</span>
+        </div>
+        <div class="metric-box">
+          <span id="p-unread-val" class="metric-val tabular-nums">0</span>
+          <span id="p-unread-label" class="metric-lbl">Unread</span>
+        </div>
+        <div class="metric-box">
+          <span id="p-read-val" class="metric-val tabular-nums">0</span>
+          <span id="p-read-label" class="metric-lbl">Read</span>
+        </div>
+      </section>
 
-    <p id="p-last-sync" class="last-sync">Scroll x.com/i/bookmarks to capture</p>
+      <p id="p-last-sync" class="last-sync tabular-nums">Open or scroll x.com/i/bookmarks to capture</p>
 
-    <div class="actions-stack">
-      <button id="p-open-hub" class="btn-primary" type="button">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-        <span id="p-open-hub-lbl">Open library</span>
-      </button>
-
-      <div class="actions-row">
-        <button id="p-open-x" class="btn-secondary" type="button">
-          <span id="p-open-x-lbl">Go to X Bookmarks</span>
+      <div class="actions-stack">
+        <button id="p-open-hub" class="btn-primary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span id="p-open-hub-lbl">Open library</span>
         </button>
-        <button id="p-import" class="btn-secondary" type="button">
-          <span id="p-import-lbl">Import .har / .json</span>
+
+        <div class="actions-row">
+          <button id="p-open-x" class="btn-secondary" type="button">
+            <span id="p-open-x-lbl">Open X Bookmarks</span>
+          </button>
+          <button id="p-import" class="btn-secondary" type="button">
+            <span id="p-import-lbl">Import</span>
+          </button>
+        </div>
+
+        <button id="p-export" class="btn-quiet" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="p-export-lbl">Export JSON</span>
         </button>
       </div>
 
-      <button id="p-export" class="btn-ghost" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span id="p-export-lbl">Export clean JSON</span>
-      </button>
+      <footer id="p-privacy" class="popup-footer">
+        100% local · Zero telemetry · MV3
+      </footer>
     </div>
-
-    <footer id="p-privacy" class="popup-footer">
-      100% local · Zero telemetry · CSP-proof MV3
-    </footer>
   </div>
   <script type="module" src="popup.js"></script>
 </body>

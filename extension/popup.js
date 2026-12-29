@@ -2,9 +2,26 @@ import { createTranslator, detectDefaultLang } from './core/i18n.js';
 import { BookmarksDB } from './core/storage.js';
 
 let currentLang = detectDefaultLang();
+let currentTheme = 'light';
 let tr = createTranslator(currentLang);
 
 const $ = (id) => document.getElementById(id);
+
+function syncTheme(theme, persist = false) {
+  currentTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = currentTheme;
+  $('p-icon-sun')?.classList.toggle('hidden', currentTheme === 'dark');
+  $('p-icon-moon')?.classList.toggle('hidden', currentTheme === 'light');
+  if (persist) {
+    try { localStorage.setItem('xbh_theme', currentTheme); } catch {}
+  }
+}
+
+try {
+  syncTheme(localStorage.getItem('xbh_theme') === 'dark' ? 'dark' : 'light', false);
+} catch {
+  syncTheme('light', false);
+}
 
 function formatRelativeTime(iso, lang) {
   if (!iso) return null;
@@ -24,15 +41,20 @@ function formatRelativeTime(iso, lang) {
 function applyLabels(summary) {
   tr = createTranslator(currentLang);
   document.documentElement.lang = currentLang;
+  document.title = tr.t('appTitle');
   $('p-title').textContent = tr.t('appShort');
+  $('p-brand-sub').textContent = tr.t('brandSub');
   $('p-total-label').textContent = tr.t('popupTotalLabel');
   $('p-unread-label').textContent = tr.t('popupUnreadLabel');
+  $('p-read-label').textContent = tr.t('popupReadLabel');
   $('p-open-hub-lbl').textContent = tr.t('popupOpenHub');
   $('p-open-x-lbl').textContent = tr.t('popupOpenX');
   $('p-import-lbl').textContent = tr.t('popupImport');
   $('p-export-lbl').textContent = tr.t('popupExport');
   $('p-privacy').textContent = tr.t('popupPrivacy');
   $('p-lang-btn').textContent = currentLang === 'pt-BR' ? 'PT' : 'EN';
+  $('p-theme-btn')?.setAttribute('title', tr.t('themeToggleTitle'));
+  $('p-theme-btn')?.setAttribute('aria-label', tr.t('themeToggleTitle'));
 
   const needsReloadHint = Boolean(summary && !summary.total && !summary.hookReadyAt);
   const dot = document.querySelector('.status-dot');
@@ -44,6 +66,7 @@ function applyLabels(summary) {
   if (summary) {
     $('p-total-val').textContent = Number(summary.total || 0).toLocaleString(currentLang);
     $('p-unread-val').textContent = Number(summary.unreadCount || 0).toLocaleString(currentLang);
+    $('p-read-val').textContent = Number(summary.readCount || 0).toLocaleString(currentLang);
     const formatted = formatRelativeTime(summary.lastCapturedAt, currentLang);
     $('p-last-sync').textContent = formatted
       ? tr.t('popupLastSync', { time: formatted })
@@ -51,16 +74,20 @@ function applyLabels(summary) {
   }
 }
 
-let cachedSummary = { total: 0, unreadCount: 0, lastCapturedAt: null, hookReadyAt: null };
+let cachedSummary = { total: 0, unreadCount: 0, readCount: 0, lastCapturedAt: null, hookReadyAt: null };
 
 async function loadSummary() {
   try {
     cachedSummary = await BookmarksDB.getSummary();
   } catch {
-    cachedSummary = { total: 0, unreadCount: 0, lastCapturedAt: null, hookReadyAt: null };
+    cachedSummary = { total: 0, unreadCount: 0, readCount: 0, lastCapturedAt: null, hookReadyAt: null };
   }
   applyLabels(cachedSummary);
 }
+
+$('p-theme-btn')?.addEventListener('click', () => {
+  syncTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+});
 
 $('p-lang-btn').addEventListener('click', () => {
   currentLang = currentLang === 'pt-BR' ? 'en' : 'pt-BR';
@@ -101,10 +128,12 @@ $('p-export').addEventListener('click', async () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-chrome.runtime.onMessage.addListener((msg) => {
-  if (msg && msg.type === 'DB_UPDATED') {
-    void loadSummary();
-  }
-});
+if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (msg && msg.type === 'DB_UPDATED') {
+      void loadSummary();
+    }
+  });
+}
 
 void loadSummary();

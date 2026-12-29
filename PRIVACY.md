@@ -1,8 +1,8 @@
-# Privacy Policy — Bookmarks Hub for X
+# Privacy Policy — verso (Local Bookmarks for X)
 
 **Last updated:** December 28, 2026
 
-Bookmarks Hub for X is designed as a **100% local-first, zero-telemetry** tool.
+**verso — Local Bookmarks for X** (`x-bookmarks-hub`) is designed as a **100% local-first, zero-telemetry** tool.
 
 ## 1. Data Collection & Telemetry
 - We do **not** collect, transmit, sell, or share any personal data, browsing history, bookmarks, analytics, or crash reports.
