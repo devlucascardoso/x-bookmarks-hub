@@ -214,6 +214,7 @@ p {
 }
 
 .nav-group {
+  position: relative;
   padding: 4px 0;
 }
 
@@ -227,11 +228,16 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 8px 6px;
+  min-height: 26px;
+  padding: 3px 8px;
+  margin-bottom: 4px;
   cursor: pointer;
   border-radius: var(--radius-xs);
   user-select: none;
   transition: background var(--dur-hover) ease;
+}
+.nav-group:not([open]) .nav-group-summary {
+  margin-bottom: 0;
 }
 .nav-group-summary::-webkit-details-marker {
   display: none;
@@ -258,14 +264,25 @@ p {
 }
 
 .nav-group-actions {
+  position: absolute;
+  top: 4px;
+  right: 28px;
+  height: 26px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 0 8px 4px;
+  gap: 4px;
+  z-index: 2;
+}
+.nav-group + .nav-group > .nav-group-actions {
+  top: 10px;
+}
+.nav-group-actions .text-btn {
+  font-size: 11.5px;
+  padding: 2px 6px;
 }
 .nav-group-actions:empty,
-.nav-group-actions:not(:has(:not(.hidden))) {
+.nav-group-actions:not(:has(:not(.hidden))),
+.nav-group:not([open]) > .nav-group-actions {
   display: none;
 }
 
@@ -455,6 +472,11 @@ p {
   padding: 0;
 }
 
+:root:not([data-theme="dark"]) #theme-icon-moon,
+[data-theme="dark"] #theme-icon-sun {
+  display: none;
+}
+
 /* =========================================================
    POPOVERS & MENUS (Sidebar ..., Filters, Reader ...)
    ========================================================= */
@@ -489,6 +511,7 @@ p {
   bottom: calc(100% + 6px);
   left: auto;
   right: 0;
+  max-width: 236px;
 }
 
 .popover-item {
@@ -552,6 +575,7 @@ p {
   top: calc(100% + 6px);
   left: 0;
   width: 268px;
+  max-width: calc(100vw - 28px);
   padding: 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-border);
@@ -562,6 +586,11 @@ p {
   flex-direction: column;
   gap: 10px;
   animation: verso-pop 160ms var(--ease-out);
+}
+
+.filter-popover.popover-align-right {
+  left: auto;
+  right: 0;
 }
 
 .filter-popover-section {
@@ -962,13 +991,6 @@ p {
   color: var(--ink-1);
   background: var(--bg-fill-1);
 }
-.text-btn-danger {
-  color: var(--bad-ink);
-}
-.text-btn-danger:hover {
-  color: var(--bad-ink);
-  background: var(--bad-bg);
-}
 
 .btn-primary,
 .btn-pill-primary {
@@ -1136,7 +1158,6 @@ p {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(348px, 1fr));
   gap: 14px;
-  align-items: start;
 }
 
 /* Bookmark Card */
@@ -1181,6 +1202,7 @@ p {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex: 1;
 }
 
 .avatar,
@@ -1205,6 +1227,7 @@ p {
 
 .author-meta {
   min-width: 0;
+  flex: 1;
 }
 
 .author-name {
@@ -1225,6 +1248,12 @@ p {
   line-height: 1.35;
   color: var(--ink-3);
   margin-top: 1px;
+  min-width: 0;
+}
+
+.author-sub > span {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .author-handle-btn {
@@ -1236,6 +1265,8 @@ p {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex-shrink: 1;
   max-width: 140px;
 }
 .author-handle-btn:hover {
@@ -1695,13 +1726,14 @@ mark {
    ========================================================= */
 
 .bulk-bar {
-  position: fixed;
+  position: absolute;
   left: 50%;
   bottom: 20px;
   transform: translateX(-50%);
-  max-width: calc(100vw - 32px);
+  width: max-content;
+  max-width: calc(100% - 32px);
   padding: 8px 12px 8px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: 20px;
   background: var(--accent-bg);
   color: var(--accent-ink);
   box-shadow: var(--shadow-md);
@@ -2871,6 +2903,27 @@ mark {
   }
   .topbar-row-primary {
     flex-wrap: wrap;
+  }
+  .topbar-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .topbar-controls .select-ctrl {
+    flex: 1 1 140px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .topbar-row-filters {
+    position: relative;
+  }
+  .filters-primary-strip .popover-anchor {
+    position: static;
+  }
+  .filter-popover,
+  .filter-popover.popover-align-right {
+    left: 0;
+    right: auto;
+    width: min(268px, 100%);
   }
   .search-box {
     max-width: none;

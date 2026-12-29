@@ -1,4 +1,4 @@
-import { createTranslator, detectDefaultLang } from './core/i18n.js';
+import { SUPPORTED_LANGS, createTranslator, detectDefaultLang } from './core/i18n.js';
 import { BookmarksDB } from './core/storage.js';
 
 let currentLang = detectDefaultLang();
@@ -10,8 +10,6 @@ const $ = (id) => document.getElementById(id);
 function syncTheme(theme, persist = false) {
   currentTheme = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = currentTheme;
-  $('p-icon-sun')?.classList.toggle('hidden', currentTheme === 'dark');
-  $('p-icon-moon')?.classList.toggle('hidden', currentTheme === 'light');
   if (persist) {
     try { localStorage.setItem('xbh_theme', currentTheme); } catch {}
   }
@@ -135,5 +133,14 @@ if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
     }
   });
 }
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'xbh_theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+    syncTheme(e.newValue, false);
+  } else if (e.key === 'xbh_lang' && SUPPORTED_LANGS.includes(e.newValue) && currentLang !== e.newValue) {
+    currentLang = e.newValue;
+    applyLabels(cachedSummary);
+  }
+});
 
 void loadSummary();

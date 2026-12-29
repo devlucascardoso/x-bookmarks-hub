@@ -63,6 +63,18 @@ test('build-dist produces valid MV3 extension, static Web Demo, and ZIP archive'
   assert.ok(!demoStr.includes('auth_token'));
   assert.ok(!demoStr.includes('richardrx'));
 
+  // Verify polish invariants: zero-flash CSS theme icons, short menu label, no dead CSS
+  const hubHtml = fs.readFileSync(path.join(extDir, 'hub.html'), 'utf8');
+  const popupHtml = fs.readFileSync(path.join(extDir, 'popup.html'), 'utf8');
+  const stylesCss = fs.readFileSync(path.join(extDir, 'ui', 'styles.css'), 'utf8');
+  const popupCss = fs.readFileSync(path.join(extDir, 'popup.css'), 'utf8');
+  assert.ok(!/id="theme-icon-sun"[^>]*class="hidden"/.test(hubHtml), 'Hub sun icon must rely on CSS [data-theme], not hidden class');
+  assert.ok(!/id="p-icon-sun"[^>]*class="hidden"/.test(popupHtml), 'Popup sun icon must rely on CSS [data-theme], not hidden class');
+  assert.ok(stylesCss.includes('[data-theme="dark"] #theme-icon-sun'));
+  assert.ok(popupCss.includes('[data-theme="dark"] #p-icon-sun'));
+  assert.ok(!stylesCss.includes('.text-btn-danger'), 'Dead .text-btn-danger CSS should stay removed');
+  assert.ok(hubHtml.includes('data-i18n="langLabel"'), 'Sidebar menu must use short langLabel');
+
   // Verify ZIP signature (PK\x03\x04)
   assert.ok(fs.existsSync(zipPath));
   const zipBuf = fs.readFileSync(zipPath);

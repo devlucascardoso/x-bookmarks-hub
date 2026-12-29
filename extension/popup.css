@@ -133,6 +133,11 @@ body {
   padding: 0;
 }
 
+:root:not([data-theme="dark"]) #p-icon-moon,
+[data-theme="dark"] #p-icon-sun {
+  display: none;
+}
+
 .popup-body {
   padding: 14px 16px 13px;
   display: flex;

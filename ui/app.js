@@ -9,7 +9,7 @@ import {
   applyClassification,
   getCategoryDisplayName
 } from '../core/categorizer.js';
-import { createTranslator, detectDefaultLang } from '../core/i18n.js';
+import { SUPPORTED_LANGS, createTranslator, detectDefaultLang } from '../core/i18n.js';
 import { normalizeImportedJson } from '../core/parser.js';
 import { BookmarksDB } from '../core/storage.js';
 import {
@@ -88,8 +88,6 @@ const els = {
   sidebarMoreBtn: $('sidebar-more-btn'),
   sidebarMoreMenu: $('sidebar-more-menu'),
   langBtnLabel: $('lang-btn-label'),
-  themeSun: $('theme-icon-sun'),
-  themeMoon: $('theme-icon-moon'),
 
   demoBanner: $('demo-banner'),
   demoBannerText: $('demo-banner-text'),
@@ -179,6 +177,13 @@ function togglePopover(btn, menu) {
   closeAllPopovers(willOpen ? menu : null);
   menu.classList.toggle('hidden', !willOpen);
   btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  if (willOpen && menu === els.moreFiltersPopover) {
+    menu.classList.remove('popover-align-right');
+    const rect = menu.getBoundingClientRect();
+    if (rect.right > window.innerWidth - 12) {
+      menu.classList.add('popover-align-right');
+    }
+  }
 }
 
 function updateMoreFiltersBadge() {
@@ -342,12 +347,12 @@ function updateDemoBanner() {
   }
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, persist = true) {
   state.theme = theme === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = state.theme;
-  els.themeSun.classList.toggle('hidden', state.theme === 'dark');
-  els.themeMoon.classList.toggle('hidden', state.theme === 'light');
-  try { localStorage.setItem('xbh_theme', state.theme); } catch {}
+  if (persist) {
+    try { localStorage.setItem('xbh_theme', state.theme); } catch {}
+  }
 }
 
 // =========================================================
@@ -1565,7 +1570,7 @@ function bindEvents() {
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     const tag = (e.target?.tagName || '').toLowerCase();
-    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(e.target?.isContentEditable);
 
     if (e.key === 'Escape') {
       if (!els.lightbox.classList.contains('hidden')) els.lightbox.classList.add('hidden');
@@ -1574,7 +1579,10 @@ function bindEvents() {
       else if (state.readerId) closeReader();
       return;
     }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (isTyping) return;
+    if (!els.lightbox.classList.contains('hidden')) return;
+    if (!$('modal-backdrop').classList.contains('hidden')) return;
 
     if (e.key === '/') {
       e.preventDefault();
@@ -1589,7 +1597,7 @@ function bindEvents() {
       else if (e.key === 'f') els.readerFavBtn.click();
       else if (e.key === 'e') els.readerArchiveBtn.click();
       else if (e.key === 'x') els.readerXLink.click();
-    } else if ($('modal-backdrop').classList.contains('hidden')) {
+    } else {
       const visibleCount = Math.min(state.filtered.length, state.renderedCount);
       if (e.key === 'j' && visibleCount > 0) {
         e.preventDefault();
@@ -1599,9 +1607,28 @@ function bindEvents() {
         e.preventDefault();
         state.focusedIndex = state.focusedIndex <= 0 ? 0 : state.focusedIndex - 1;
         updateFeedFocus();
-      } else if (e.key === 'Enter' && state.focusedIndex >= 0 && state.filtered[state.focusedIndex]) {
+      } else if (
+        e.key === 'Enter' &&
+        state.focusedIndex >= 0 &&
+        state.filtered[state.focusedIndex] &&
+        !e.target?.closest('button, a, summary, [role="button"], [role="menuitem"], [role="option"]')
+      ) {
         e.preventDefault();
         openReader(state.filtered[state.focusedIndex].id);
+      }
+    }
+  });
+
+  // Live theme & language sync across Extension Popup and open Hub tabs
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'xbh_theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+      if (state.theme !== e.newValue) applyTheme(e.newValue, false);
+    } else if (e.key === 'xbh_lang' && SUPPORTED_LANGS.includes(e.newValue)) {
+      if (state.lang !== e.newValue) {
+        state.lang = e.newValue;
+        applyStaticI18n();
+        refreshAll(false);
+        if (state.readerId) openReader(state.readerId);
       }
     }
   });
@@ -1631,9 +1658,9 @@ function bindEvents() {
 async function boot() {
   try {
     const savedTheme = localStorage.getItem('xbh_theme');
-    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light', false);
   } catch {
-    applyTheme('light');
+    applyTheme('light', false);
   }
 
   applyStaticI18n();
