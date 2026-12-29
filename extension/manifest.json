@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "verso — Local Bookmarks for X",
   "short_name": "verso",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Your X bookmarks, finally readable. Local-first library to triage, read, and organize everything you saved. CSP-proof MV3, zero telemetry.",
   "icons": {
     "16": "icons/icon-16.png",
