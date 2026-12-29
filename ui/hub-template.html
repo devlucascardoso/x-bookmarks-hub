@@ -14,31 +14,32 @@
     <!-- Mobile sidebar backdrop -->
     <div id="sidebar-backdrop" class="backdrop hidden" aria-hidden="true"></div>
 
-    <!-- LEFT SIDEBAR -->
+    <!-- LEFT SIDEBAR (260px, flat canvas + 1px divider) -->
     <aside id="sidebar" class="sidebar" aria-label="Navigation and filters">
       <div class="sidebar-header">
         <div class="brand">
-          <span class="brand-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-          </span>
+          <img class="brand-mark" src="./ui/favicon.svg" alt="" width="24" height="24" />
           <div class="brand-text">
-            <h1 data-i18n="appShort">verso</h1>
+            <div class="brand-lockup">
+              <h1 class="brand-wordmark" data-i18n="appShort">verso</h1>
+              <span class="brand-sub" data-i18n="brandSub">for X</span>
+            </div>
             <span id="sync-status" class="sync-pill is-synced">
-              <span class="sync-dot"></span>
+              <span class="sync-dot" aria-hidden="true"></span>
               <span id="sync-label">IndexedDB local</span>
             </span>
           </div>
         </div>
         <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close menu" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Progress Card -->
-      <div class="progress-card">
+      <!-- Minimal inline triage progress -->
+      <div class="progress-inline">
         <div class="progress-row">
           <span class="progress-label" data-i18n="readingProgress">Reading progress</span>
-          <span id="progress-numbers" class="progress-numbers mono">0 / 0</span>
+          <span id="progress-numbers" class="progress-numbers tabular-nums">0 / 0</span>
         </div>
         <div class="progress-track">
           <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
@@ -46,43 +47,51 @@
       </div>
 
       <div class="sidebar-scroll">
-        <!-- Status / Triage Views -->
-        <section class="nav-section">
-          <div class="nav-section-title" data-i18n="triage">Triage</div>
+        <!-- 1. Triage -->
+        <details open class="nav-group">
+          <summary class="nav-group-summary">
+            <span class="nav-section-title" data-i18n="triage">Triage</span>
+            <svg class="disclosure-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
           <nav id="status-nav" class="nav-list"></nav>
-        </section>
+        </details>
 
-        <!-- Categories -->
-        <section class="nav-section">
-          <div class="nav-section-header">
+        <!-- 2. Categories -->
+        <details open class="nav-group">
+          <summary class="nav-group-summary">
             <span class="nav-section-title" data-i18n="categories">Categories</span>
-            <div class="nav-section-actions">
-              <button id="manage-categories-btn" class="text-btn" type="button" data-i18n="manageCategories">Manage</button>
-              <button id="clear-category-btn" class="text-btn hidden" type="button" data-i18n="allBtn">All</button>
-            </div>
+            <svg class="disclosure-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="nav-group-actions">
+            <button id="manage-categories-btn" class="text-btn" type="button" data-i18n="manageCategories">Manage</button>
+            <button id="clear-category-btn" class="text-btn hidden" type="button" data-i18n="allBtn">All</button>
           </div>
           <nav id="category-nav" class="nav-list"></nav>
-        </section>
+        </details>
 
-        <!-- Auto Tags -->
-        <section class="nav-section">
-          <div class="nav-section-header">
+        <!-- 3. Tags (Custom + Auto collapsible together) -->
+        <details open class="nav-group">
+          <summary class="nav-group-summary">
             <span class="nav-section-title" data-i18n="tags">Auto tags</span>
+            <svg class="disclosure-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="nav-group-actions">
             <button id="clear-tags-btn" class="text-btn hidden" type="button" data-i18n="clearBtn">Clear</button>
           </div>
+          <div id="custom-tags-section" class="tags-subsection hidden">
+            <div class="nav-subsection-title" data-i18n="yourTags">Your tags</div>
+            <div id="custom-tags-cloud" class="tags-cloud"></div>
+          </div>
           <div id="tags-cloud" class="tags-cloud"></div>
-        </section>
+        </details>
 
-        <!-- Personal Tags -->
-        <section id="custom-tags-section" class="nav-section hidden">
-          <div class="nav-section-title" data-i18n="yourTags">Your tags</div>
-          <div id="custom-tags-cloud" class="tags-cloud"></div>
-        </section>
-
-        <!-- Top Authors -->
-        <section class="nav-section">
-          <div class="nav-section-header">
+        <!-- 4. Authors -->
+        <details open class="nav-group">
+          <summary class="nav-group-summary">
             <span class="nav-section-title" data-i18n="authors">Authors</span>
+            <svg class="disclosure-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="nav-group-actions">
             <button id="clear-author-btn" class="text-btn hidden" type="button" data-i18n="allBtn">All</button>
           </div>
           <div class="author-search-wrap">
@@ -90,30 +99,44 @@
             <datalist id="authors-datalist"></datalist>
           </div>
           <div id="top-authors-list" class="nav-list compact-nav"></div>
-        </section>
+        </details>
       </div>
 
-      <!-- Sidebar Footer -->
+      <!-- Compact Sidebar Footer: Import, Theme, More (...) -->
       <div class="sidebar-footer">
-        <button id="stats-btn" class="footer-btn" data-i18n-title="modalStatsTitle" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-          <span data-i18n="statsBtn">Stats</span>
-        </button>
         <button id="backup-btn" class="footer-btn" data-i18n-title="importExportBtn" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>JSON</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="importBtn">Import</span>
         </button>
-        <button id="shortcuts-btn" class="footer-btn" data-i18n-title="modalShortcutsTitle" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>
-          <span>?</span>
-        </button>
-        <button id="lang-btn" class="footer-btn" data-i18n-title="langToggleTitle" data-i18n-aria="langToggleTitle" aria-label="Switch language (EN / PT-BR)" type="button">
-          <span id="lang-btn-label" class="mono">EN</span>
-        </button>
+
         <button id="theme-btn" class="footer-btn" data-i18n-title="themeToggleTitle" data-i18n-aria="themeToggleTitle" aria-label="Toggle theme" type="button">
-          <svg id="theme-icon-sun" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg id="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span data-i18n="themeLabel">Theme</span>
         </button>
+
+        <div class="popover-anchor">
+          <button id="sidebar-more-btn" class="footer-btn footer-btn-icon" data-i18n-title="moreBtn" data-i18n-aria="moreBtn" aria-label="More" aria-haspopup="menu" aria-expanded="false" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+          <div id="sidebar-more-menu" class="popover-menu popover-up hidden" role="menu">
+            <button id="stats-btn" class="popover-item" role="menuitem" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              <span data-i18n="statsBtn">Stats</span>
+            </button>
+            <button id="shortcuts-btn" class="popover-item" role="menuitem" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>
+              <span data-i18n="shortcutsBtn">Shortcuts</span>
+              <kbd class="menu-kbd">?</kbd>
+            </button>
+            <div class="popover-divider"></div>
+            <button id="lang-btn" class="popover-item" role="menuitem" data-i18n-title="langToggleTitle" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="langToggleTitle">Switch language</span>
+              <span id="lang-btn-label" class="menu-pill tabular-nums">EN</span>
+            </button>
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -126,23 +149,28 @@
           <span id="demo-banner-text"></span>
         </div>
         <div class="demo-banner-actions">
-          <button id="demo-import-btn" class="btn-sm" type="button" data-i18n="demoBannerImport">Import .har / .json</button>
-          <a id="demo-ext-link" class="btn-sm" href="https://github.com/devlucascardoso/x-bookmarks-hub/releases" target="_blank" rel="noopener noreferrer" data-i18n="demoBannerExtension">Get MV3 Extension</a>
-          <button id="demo-dismiss-btn" class="icon-btn" type="button" aria-label="Dismiss">&times;</button>
+          <button id="demo-import-btn" class="btn-pill-primary btn-xs" type="button" data-i18n="demoBannerImport">Import .har / .json</button>
+          <a id="demo-ext-link" class="btn-pill-ghost btn-xs" href="https://github.com/devlucascardoso/x-bookmarks-hub/releases" target="_blank" rel="noopener noreferrer" data-i18n="demoBannerExtension">Get MV3 Extension</a>
+          <button id="demo-dismiss-btn" class="icon-btn icon-btn-sm" type="button" aria-label="Dismiss">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
 
-      <!-- Sticky Top Toolbar -->
+      <!-- Sticky Frosted Top Toolbar (2 clean rows) -->
       <header class="topbar">
+        <!-- Row 1 (56px): Search pill protagonist + primary view controls -->
         <div class="topbar-row-primary">
           <button id="sidebar-open-btn" class="icon-btn mobile-only" aria-label="Open menu" type="button">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
 
           <div class="search-box">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search text, @author, quotes, GitHub, links, or notes..." autocomplete="off" spellcheck="false" />
-            <button id="search-clear-btn" class="search-clear hidden" data-i18n-title="searchClear" data-i18n-aria="searchClear" aria-label="Clear search" type="button">&times;</button>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search text, @author, links, or notes..." autocomplete="off" spellcheck="false" />
+            <button id="search-clear-btn" class="search-clear hidden" data-i18n-title="searchClear" data-i18n-aria="searchClear" aria-label="Clear search" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
             <kbd class="search-kbd">/</kbd>
           </div>
 
@@ -159,53 +187,70 @@
             </select>
 
             <button id="shuffle-btn" class="icon-btn hidden" data-i18n-title="shuffleTitle" aria-label="Shuffle" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
             </button>
 
             <div class="segmented" role="group" aria-label="View mode">
               <button id="view-cards-btn" class="seg-btn active" data-i18n-title="viewCardsTitle" aria-label="Cards" type="button">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
               </button>
               <button id="view-compact-btn" class="seg-btn" data-i18n-title="viewCompactTitle" aria-label="Compact list" type="button">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               </button>
             </div>
 
             <button id="bulk-toggle-btn" class="btn-ghost" data-i18n-title="bulkToggleTitle" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              <span data-i18n="bulkBtn">Bulk</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span data-i18n="bulkBtn">Select</span>
             </button>
           </div>
         </div>
 
-        <!-- Secondary Quick Filters Row -->
+        <!-- Row 2 (40px): 5 primary real flags + Filters popover + tabular results count -->
         <div class="topbar-row-filters">
-          <div class="quick-flags" id="quick-flags">
-            <button class="flag-pill" data-flag="has_github" type="button" data-i18n="flagGithub">GitHub</button>
-            <button class="flag-pill" data-flag="is_long" type="button" data-i18n="flagLong">Long post</button>
-            <button class="flag-pill" data-flag="has_video" type="button" data-i18n="flagVideo">Video</button>
-            <button class="flag-pill" data-flag="has_photo" type="button" data-i18n="flagPhoto">Photo</button>
-            <button class="flag-pill" data-flag="has_x_article" type="button" data-i18n="flagArticle">X Article</button>
-            <button class="flag-pill" data-flag="has_youtube" type="button" data-i18n="flagYoutube">YouTube</button>
-            <button class="flag-pill" data-flag="has_quote" type="button" data-i18n="flagQuote">Quoted</button>
+          <div class="filters-primary-strip">
+            <div class="quick-flags" id="quick-flags">
+              <button class="flag-pill" data-flag="has_github" type="button" data-i18n="flagGithub">GitHub</button>
+              <button class="flag-pill" data-flag="has_x_article" type="button" data-i18n="flagArticle">X Article</button>
+              <button class="flag-pill" data-flag="has_video" type="button" data-i18n="flagVideo">Video</button>
+              <button class="flag-pill" data-flag="has_photo" type="button" data-i18n="flagPhoto">Photo</button>
+              <button class="flag-pill" data-flag="has_quote" type="button" data-i18n="flagQuote">Quoted</button>
+            </div>
+
+            <div class="popover-anchor">
+              <button id="more-filters-btn" class="flag-pill flag-pill-popover" aria-haspopup="dialog" aria-expanded="false" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+                <span data-i18n="moreFiltersBtn">Filters</span>
+                <span id="more-filters-badge" class="filter-badge tabular-nums hidden">0</span>
+              </button>
+
+              <div id="more-filters-popover" class="filter-popover hidden" role="dialog" aria-label="Additional filters">
+                <div class="filter-popover-section">
+                  <div class="quick-flags" id="extra-flags">
+                    <button class="flag-pill" data-flag="is_long" type="button" data-i18n="flagLong">Long post</button>
+                    <button class="flag-pill" data-flag="has_youtube" type="button" data-i18n="flagYoutube">YouTube</button>
+                  </div>
+                </div>
+                <div class="filter-popover-selects">
+                  <select id="lang-select" class="select-mini" aria-label="Language filter">
+                    <option value="all" data-i18n="langAll">Language: All</option>
+                  </select>
+                  <select id="year-select" class="select-mini" aria-label="Year filter">
+                    <option value="all" data-i18n="yearAll">Year: All</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="inline-selects">
-            <select id="lang-select" class="select-mini" aria-label="Language filter">
-              <option value="all" data-i18n="langAll">Language: All</option>
-            </select>
-            <select id="year-select" class="select-mini" aria-label="Year filter">
-              <option value="all" data-i18n="yearAll">Year: All</option>
-            </select>
+          <div class="results-meta-inline">
+            <div id="results-count" class="results-count tabular-nums" data-i18n="loadingBookmarks">Loading bookmarks...</div>
+            <button id="reset-all-btn" class="text-btn hidden" type="button" data-i18n="resetAll">Reset all</button>
           </div>
         </div>
 
-        <!-- Active Filter Chips & Result Meta -->
-        <div class="results-meta-bar">
-          <div id="results-count" class="results-count" data-i18n="loadingBookmarks">Loading bookmarks...</div>
-          <div id="active-chips" class="active-chips"></div>
-          <button id="reset-all-btn" class="text-btn hidden" type="button" data-i18n="resetAll">Reset all</button>
-        </div>
+        <!-- Conditional Active Filter Chips (collapses to 0px when empty) -->
+        <div id="active-chips" class="active-chips"></div>
       </header>
 
       <!-- Feed Container -->
@@ -218,7 +263,9 @@
         <div id="feed-list" class="feed-list view-cards hidden"></div>
 
         <div id="empty-state" class="empty-state hidden">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <div class="empty-halo" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
           <h3 id="empty-title" data-i18n="emptyTitle">No bookmarks found</h3>
           <p id="empty-desc" data-i18n="emptyDesc">Try adjusting your search or clearing active filters.</p>
           <div id="empty-actions" class="onboarding-actions">
@@ -231,65 +278,84 @@
         </div>
       </div>
 
-      <!-- Floating Bulk Action Bar -->
+      <!-- Floating Bulk Action Pill -->
       <div id="bulk-bar" class="bulk-bar hidden" role="region" aria-label="Bulk actions">
         <div class="bulk-left">
-          <span id="bulk-count" class="mono">0 selected</span>
-          <button id="bulk-select-visible" class="text-btn" type="button" data-i18n="bulkSelectVisible">Select loaded</button>
-          <button id="bulk-select-all" class="text-btn" type="button" data-i18n="bulkSelectAll">Select all filtered</button>
-          <button id="bulk-clear-all-x-btn" class="text-btn text-btn-danger ext-only" type="button" data-i18n="clearAllXBtn">Clear all on X…</button>
+          <span id="bulk-count" class="bulk-count tabular-nums">0 selected</span>
+          <button id="bulk-select-visible" class="bulk-link-btn" type="button" data-i18n="bulkSelectVisible">Select loaded</button>
+          <button id="bulk-select-all" class="bulk-link-btn" type="button" data-i18n="bulkSelectAll">Select all filtered</button>
         </div>
+        <div class="bulk-divider" aria-hidden="true"></div>
         <div class="bulk-actions">
-          <button class="btn-sm" data-bulk="read" type="button" data-i18n="bulkMarkRead">✓ Read</button>
-          <button class="btn-sm" data-bulk="unread" type="button" data-i18n="bulkMarkUnread">Unread</button>
-          <button class="btn-sm" data-bulk="favorite" type="button" data-i18n="bulkFavorite">★ Favorite</button>
-          <button class="btn-sm" data-bulk="archive" type="button" data-i18n="bulkArchive">Archive</button>
-          <select id="bulk-category-select" class="select-mini" aria-label="Move category in bulk">
+          <button class="bulk-act-btn" data-bulk="read" type="button" data-i18n="bulkMarkRead">Read</button>
+          <button class="bulk-act-btn" data-bulk="unread" type="button" data-i18n="bulkMarkUnread">Unread</button>
+          <button class="bulk-act-btn" data-bulk="favorite" type="button" data-i18n="bulkFavorite">Favorite</button>
+          <button class="bulk-act-btn" data-bulk="archive" type="button" data-i18n="bulkArchive">Archive</button>
+          <select id="bulk-category-select" class="bulk-select" aria-label="Move category in bulk">
             <option value="" data-i18n="bulkMoveCategory">Move category...</option>
           </select>
-          <button id="bulk-remove-x-btn" class="btn-sm btn-danger-outline ext-only" data-bulk="remove-x" type="button" data-i18n="bulkRemoveFromX">Remove from X</button>
-          <button id="bulk-cancel-btn" class="btn-sm btn-danger-ghost" type="button" data-i18n="bulkCancel">Cancel</button>
+          <div class="bulk-divider ext-only" aria-hidden="true"></div>
+          <button id="bulk-remove-x-btn" class="bulk-act-btn bulk-act-danger ext-only" data-bulk="remove-x" type="button" data-i18n="bulkRemoveFromX">Remove from X</button>
+          <button id="bulk-clear-all-x-btn" class="bulk-link-btn bulk-link-danger ext-only" type="button" data-i18n="clearAllXBtn">Clear all on X…</button>
+          <button id="bulk-cancel-btn" class="bulk-close-btn" type="button" data-i18n-title="bulkCancel" data-i18n-aria="bulkCancel" aria-label="Cancel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
     </main>
 
-    <!-- READER DRAWER -->
+    <!-- READER DRAWER (740px editorial sheet) -->
     <div id="reader-backdrop" class="backdrop hidden" aria-hidden="true"></div>
     <aside id="reader-drawer" class="reader-drawer hidden" aria-label="Bookmark reader" aria-hidden="true">
       <div class="reader-header">
         <div class="reader-nav">
           <button id="reader-prev-btn" class="icon-btn" data-i18n-title="readerPrev" aria-label="Previous bookmark" type="button">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
           </button>
-          <span id="reader-position" class="reader-pos mono">1 / 1</span>
           <button id="reader-next-btn" class="icon-btn" data-i18n-title="readerNext" aria-label="Next bookmark" type="button">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
+          <span id="reader-position" class="reader-pos tabular-nums">1 / 1</span>
         </div>
 
         <div class="reader-header-actions">
           <button id="reader-read-btn" class="action-chip" data-i18n-title="shortcutRead" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             <span data-i18n="readerRead">Read</span>
           </button>
           <button id="reader-fav-btn" class="action-chip" data-i18n-title="shortcutFav" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <span data-i18n="readerFav">Favorite</span>
           </button>
           <button id="reader-archive-btn" class="action-chip" data-i18n-title="shortcutArchive" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
             <span data-i18n="readerArchive">Archive</span>
-          </button>
-          <button id="reader-unbookmark-btn" class="action-chip action-danger ext-only" data-i18n-title="readerRemoveFromXTitle" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
-            <span id="reader-unbookmark-label" data-i18n="readerRemoveFromX">Remove from X</span>
           </button>
           <a id="reader-x-link" class="action-chip action-x" target="_blank" rel="noopener noreferrer" data-i18n-title="shortcutOpenX">
             <span data-i18n="readerOpenX">Open on X</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
+
+          <!-- Overflow menu isolating destructive "Remove from X" -->
+          <div class="popover-anchor">
+            <button id="reader-more-btn" class="icon-btn" data-i18n-title="moreBtn" data-i18n-aria="moreBtn" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </button>
+            <div id="reader-more-menu" class="popover-menu popover-right hidden" role="menu">
+              <button id="reader-copy-link-btn" class="popover-item" role="menuitem" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span data-i18n="copyLinkBtn">Copy link</span>
+              </button>
+              <div class="popover-divider ext-only"></div>
+              <button id="reader-unbookmark-btn" class="popover-item is-danger ext-only" role="menuitem" data-i18n-title="readerRemoveFromXTitle" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
+                <span id="reader-unbookmark-label" data-i18n="readerRemoveFromX">Remove from X</span>
+              </button>
+            </div>
+          </div>
+
           <button id="reader-close-btn" class="icon-btn" data-i18n-title="readerClose" aria-label="Close reader" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
@@ -297,13 +363,13 @@
       <div id="reader-body" class="reader-body"></div>
     </aside>
 
-    <!-- MODAL OVERLAY (Stats / Import-Export / Manage Categories / Shortcuts) -->
+    <!-- MODAL OVERLAY (Stats / Import-Export / Manage Categories / Shortcuts / X Removal) -->
     <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
       <div class="modal-card">
         <div class="modal-header">
           <h2 id="modal-title">Modal</h2>
           <button id="modal-close-btn" class="icon-btn" aria-label="Close" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
         <div id="modal-body" class="modal-body"></div>
@@ -312,7 +378,9 @@
 
     <!-- LIGHTBOX FOR PHOTOS -->
     <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="Image viewer">
-      <button id="lightbox-close" class="lightbox-close" aria-label="Close image" type="button">&times;</button>
+      <button id="lightbox-close" class="lightbox-close" aria-label="Close image" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
       <img id="lightbox-img" src="" alt="Expanded media" />
       <a id="lightbox-open" class="lightbox-open" target="_blank" rel="noopener noreferrer">Open original ↗</a>
     </div>

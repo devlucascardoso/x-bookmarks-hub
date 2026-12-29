@@ -57,7 +57,8 @@ const state = {
   viewMode: 'cards',
   bulkMode: false,
   selectedIds: new Set(),
-  readerId: null
+  readerId: null,
+  focusedIndex: -1
 };
 
 let searchIndex = new Map();
@@ -84,6 +85,8 @@ const els = {
   authorsDatalist: $('authors-datalist'),
   topAuthorsList: $('top-authors-list'),
   clearAuthorBtn: $('clear-author-btn'),
+  sidebarMoreBtn: $('sidebar-more-btn'),
+  sidebarMoreMenu: $('sidebar-more-menu'),
   langBtnLabel: $('lang-btn-label'),
   themeSun: $('theme-icon-sun'),
   themeMoon: $('theme-icon-moon'),
@@ -99,6 +102,10 @@ const els = {
   viewCompactBtn: $('view-compact-btn'),
   bulkToggleBtn: $('bulk-toggle-btn'),
   quickFlags: $('quick-flags'),
+  moreFiltersBtn: $('more-filters-btn'),
+  moreFiltersBadge: $('more-filters-badge'),
+  moreFiltersPopover: $('more-filters-popover'),
+  extraFlags: $('extra-flags'),
   langSelect: $('lang-select'),
   yearSelect: $('year-select'),
   resultsCount: $('results-count'),
@@ -126,6 +133,9 @@ const els = {
   readerReadBtn: $('reader-read-btn'),
   readerFavBtn: $('reader-fav-btn'),
   readerArchiveBtn: $('reader-archive-btn'),
+  readerMoreBtn: $('reader-more-btn'),
+  readerMoreMenu: $('reader-more-menu'),
+  readerCopyLinkBtn: $('reader-copy-link-btn'),
   readerUnbookmarkBtn: $('reader-unbookmark-btn'),
   readerUnbookmarkLabel: $('reader-unbookmark-label'),
   readerXLink: $('reader-x-link'),
@@ -136,6 +146,68 @@ const els = {
   lightboxOpen: $('lightbox-open'),
   toastContainer: $('toast-container')
 };
+
+// Uniform 1.5px editorial inline SVG icons (zero emojis)
+const SVG_HEART = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+const SVG_BOOKMARK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>';
+const SVG_EYE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const SVG_NOTE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+const SVG_IMAGE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+const SVG_PLAY = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
+function closeAllPopovers(exceptMenu = null) {
+  const pairs = [
+    [els.sidebarMoreBtn, els.sidebarMoreMenu],
+    [els.moreFiltersBtn, els.moreFiltersPopover],
+    [els.readerMoreBtn, els.readerMoreMenu]
+  ];
+  let closedAny = false;
+  for (const [btn, menu] of pairs) {
+    if (!menu || menu === exceptMenu) continue;
+    if (!menu.classList.contains('hidden')) {
+      menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      closedAny = true;
+    }
+  }
+  return closedAny;
+}
+
+function togglePopover(btn, menu) {
+  if (!btn || !menu) return;
+  const willOpen = menu.classList.contains('hidden');
+  closeAllPopovers(willOpen ? menu : null);
+  menu.classList.toggle('hidden', !willOpen);
+  btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+}
+
+function updateMoreFiltersBadge() {
+  if (!els.moreFiltersBtn || !els.moreFiltersBadge) return;
+  let count = 0;
+  if (state.filters.flags.has('is_long')) count++;
+  if (state.filters.flags.has('has_youtube')) count++;
+  if (state.filters.lang !== 'all') count++;
+  if (state.filters.year !== 'all') count++;
+  els.moreFiltersBadge.textContent = String(count);
+  els.moreFiltersBadge.classList.toggle('hidden', count === 0);
+  els.moreFiltersBtn.classList.toggle('active', count > 0);
+}
+
+function syncFlagPillsActive() {
+  document.querySelectorAll('.flag-pill[data-flag]').forEach((btn) => {
+    btn.classList.toggle('active', state.filters.flags.has(btn.dataset.flag));
+  });
+}
+
+function updateFeedFocus() {
+  const items = els.feedList.querySelectorAll('[data-id]');
+  items.forEach((el, idx) => {
+    el.classList.toggle('is-kbd-focus', idx === state.focusedIndex);
+  });
+  if (state.focusedIndex >= 0 && items[state.focusedIndex]) {
+    items[state.focusedIndex].scrollIntoView({ block: 'nearest' });
+  }
+}
 
 function showToast(message, kind = 'ok') {
   const div = document.createElement('div');
@@ -435,8 +507,9 @@ function renderSidebar() {
   // Progress bar
   const totalForProgress = Math.max(totalActive, 0);
   const pct = totalForProgress > 0 ? Math.round((read / totalForProgress) * 100) : 0;
-  els.progressNumbers.textContent = `${read.toLocaleString(state.lang)} / ${totalForProgress.toLocaleString(state.lang)}`;
+  els.progressNumbers.textContent = `${read.toLocaleString(state.lang)} / ${totalForProgress.toLocaleString(state.lang)} · ${pct}%`;
   els.progressBar.style.width = `${pct}%`;
+  els.progressBar.classList.toggle('is-complete', totalForProgress > 0 && pct === 100);
 
   // Status nav
   const statuses = [
@@ -554,26 +627,31 @@ function renderActiveChips() {
 // =========================================================
 // FEED RENDERING
 // =========================================================
-function renderCardHtml(b, terms) {
+function renderCardHtml(b, terms, index = -1) {
   const st = state.stateMap[b.id] || {};
   const cat = getCategoryById(getEffectiveCategoryId(b));
   const catName = getCategoryDisplayName(cat, state.lang);
   const avSrc = safeAvatarSrc(b.author?.avatar);
   const snippet = b.text.length > 360 ? b.text.slice(0, 360) + '…' : b.text;
   const isSelected = state.selectedIds.has(b.id);
+  const isKbdFocus = index >= 0 && index === state.focusedIndex;
 
   if (state.viewMode === 'compact') {
+    const hasMedia = Array.isArray(b.media) && b.media.length > 0;
+    const hasNote = Boolean(st.note && st.note.trim());
     return `
-      <article class="bm-compact ${st.read ? 'is-read' : ''} ${st.favorite ? 'is-favorite' : ''}" data-id="${esc(b.id)}">
+      <article class="bm-compact ${st.read ? 'is-read' : ''} ${st.favorite ? 'is-favorite' : ''} ${state.readerId === b.id ? 'is-focused' : ''} ${isKbdFocus ? 'is-kbd-focus' : ''}" data-id="${esc(b.id)}">
         ${state.bulkMode ? `<input class="bulk-check" type="checkbox" data-bulk-id="${esc(b.id)}" ${isSelected ? 'checked' : ''} />` : `<span class="cat-dot" style="background:${safeColor(cat?.color)}"></span>`}
         <div class="compact-author">
           <span class="compact-author-handle">@${esc(b.author?.handle || 'unknown')}</span>
         </div>
         <div class="compact-snippet">${highlightText(b.article?.title || b.text.slice(0, 160), terms, false)}</div>
         <div class="compact-meta">
+          ${hasMedia ? `<span class="compact-icon" title="${esc(state.tr.t('flagPhoto'))}">${SVG_IMAGE}</span>` : ''}
+          ${hasNote ? `<span class="compact-icon" title="${esc(state.tr.t('statusNotes'))}">${SVG_NOTE}</span>` : ''}
           ${st.removed_from_x ? `<span class="removed-x-pill">${esc(state.tr.t('badgeRemovedFromX'))}</span>` : ''}
           <span class="cat-pill" style="--cat-color:${safeColor(cat?.color)}">${esc(catName)}</span>
-          <span class="mono">${esc(formatDateShort(b.created_at, state.lang))}</span>
+          <span class="compact-date tabular-nums">${esc(formatDateShort(b.created_at, state.lang))}</span>
         </div>
       </article>
     `;
@@ -581,9 +659,15 @@ function renderCardHtml(b, terms) {
 
   const firstMedia = (b.media || []).slice(0, 2);
   const topLinks = (b.links || []).slice(0, 2);
+  const allCardTags = [
+    ...(st.tags || []).map((tg) => ({ label: tg, custom: true })),
+    ...(b.auto_tags || []).map((tg) => ({ label: state.tr.tagLabel(tg), custom: false }))
+  ];
+  const visibleTags = allCardTags.slice(0, 2);
+  const overflowTagCount = Math.max(0, allCardTags.length - visibleTags.length);
 
   return `
-    <article class="bm-card ${st.read ? 'is-read' : ''} ${st.favorite ? 'is-favorite' : ''} ${state.readerId === b.id ? 'is-focused' : ''}" data-id="${esc(b.id)}">
+    <article class="bm-card ${st.read ? 'is-read' : ''} ${st.favorite ? 'is-favorite' : ''} ${state.readerId === b.id ? 'is-focused' : ''} ${isKbdFocus ? 'is-kbd-focus' : ''}" data-id="${esc(b.id)}">
       <div class="card-top">
         <div class="author-row">
           ${state.bulkMode ? `<input class="bulk-check" type="checkbox" data-bulk-id="${esc(b.id)}" ${isSelected ? 'checked' : ''} />` : ''}
@@ -594,10 +678,11 @@ function renderCardHtml(b, terms) {
             <div class="author-name">${esc(b.author?.name || b.author?.handle || 'Unknown')}</div>
             <div class="author-sub">
               <button type="button" class="author-handle-btn" data-filter-author="${esc(b.author?.handle || '')}">@${esc(b.author?.handle || 'unknown')}</button>
-              <span>· ${esc(formatDateShort(b.created_at, state.lang))}</span>
+              <span class="tabular-nums">· ${esc(formatDateShort(b.created_at, state.lang))}</span>
             </div>
           </div>
         </div>
+
         <div class="card-badges-right">
           <span class="cat-pill" style="--cat-color:${safeColor(cat?.color)}">
             <span class="cat-dot" style="background:${safeColor(cat?.color)}"></span>
@@ -631,7 +716,7 @@ function renderCardHtml(b, terms) {
             return `
               <div class="media-thumb-wrap">
                 <img src="${esc(thumb)}" alt="" loading="lazy" />
-                ${m.type !== 'photo' ? '<span class="media-play-badge">▶</span>' : ''}
+                ${m.type !== 'photo' ? `<span class="media-play-badge">${SVG_PLAY}</span>` : ''}
               </div>
             `;
           }).join('')}
@@ -649,23 +734,25 @@ function renderCardHtml(b, terms) {
         </div>
       ` : ''}
 
-      ${st.note ? `<div class="card-note-preview">📝 <span>${highlightText(st.note.slice(0, 120), terms, false)}</span></div>` : ''}
+      ${st.note ? `<div class="card-note-preview">${SVG_NOTE}<span>${highlightText(st.note.slice(0, 120), terms, false)}</span></div>` : ''}
 
-      <div class="card-tags-row">
-        ${(b.auto_tags || []).map((tg) => `<span class="mini-tag">#${esc(state.tr.tagLabel(tg))}</span>`).join('')}
-        ${(st.tags || []).map((tg) => `<span class="mini-tag is-custom">#${esc(tg)}</span>`).join('')}
-      </div>
+      ${visibleTags.length ? `
+        <div class="card-tags-row">
+          ${visibleTags.map((tg) => `<span class="mini-tag ${tg.custom ? 'is-custom' : ''}">#${esc(tg.label)}</span>`).join('')}
+          ${overflowTagCount > 0 ? `<span class="mini-tag mini-tag-more tabular-nums">+${overflowTagCount}</span>` : ''}
+        </div>
+      ` : ''}
 
       <div class="card-footer">
-        <div class="card-metrics mono">
-          <span>♥ ${formatNumber(b.metrics?.likes, state.lang)}</span>
-          <span>🔖 ${formatNumber(b.metrics?.bookmarks, state.lang)}</span>
-          ${b.metrics?.views ? `<span>👁 ${formatNumber(b.metrics.views, state.lang)}</span>` : ''}
+        <div class="card-metrics tabular-nums">
+          <span class="metric-item">${SVG_HEART}${formatNumber(b.metrics?.likes, state.lang)}</span>
+          <span class="metric-item">${SVG_BOOKMARK}${formatNumber(b.metrics?.bookmarks, state.lang)}</span>
+          ${b.metrics?.views ? `<span class="metric-item">${SVG_EYE}${formatNumber(b.metrics.views, state.lang)}</span>` : ''}
         </div>
         <div class="card-actions">
-          <button type="button" class="card-act-btn ${st.read ? 'is-read-on' : ''}" data-act="read" data-id="${esc(b.id)}" title="${esc(state.tr.t('readerRead'))}" aria-label="${esc(state.tr.t('readerRead'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>
-          <button type="button" class="card-act-btn ${st.favorite ? 'is-fav-on' : ''}" data-act="favorite" data-id="${esc(b.id)}" title="${esc(state.tr.t('readerFav'))}" aria-label="${esc(state.tr.t('readerFav'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="${st.favorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-          <button type="button" class="card-act-btn ${st.archived ? 'is-arch-on' : ''}" data-act="archive" data-id="${esc(b.id)}" title="${esc(state.tr.t('readerArchive'))}" aria-label="${esc(state.tr.t('readerArchive'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></button>
+          <button type="button" class="card-act-btn ${st.read ? 'is-read-on' : ''}" data-act="read" data-id="${esc(b.id)}" title="${esc(state.tr.t('readerRead'))}" aria-label="${esc(state.tr.t('readerRead'))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <button type="button" class="card-act-btn ${st.favorite ? 'is-fav-on' : ''}" data-act="favorite" data-id="${esc(b.id)}" title="${esc(state.tr.t('readerFav'))}" aria-label="${esc(state.tr.t('readerFav'))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="${st.favorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button type="button" class="card-act-btn ${st.archived ? 'is-arch-on' : ''}" data-act="archive" data-id="${esc(b.id)}" title="${esc(state.tr.t('readerArchive'))}" aria-label="${esc(state.tr.t('readerArchive'))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></button>
         </div>
       </div>
     </article>
@@ -673,7 +760,10 @@ function renderCardHtml(b, terms) {
 }
 
 function renderFeed(resetPage = true) {
-  if (resetPage) state.renderedCount = PAGE_SIZE;
+  if (resetPage) {
+    state.renderedCount = PAGE_SIZE;
+    state.focusedIndex = -1;
+  }
   els.loadingState.classList.add('hidden');
 
   const total = state.bookmarks.length;
@@ -716,7 +806,7 @@ function renderFeed(resetPage = true) {
   els.feedList.classList.remove('hidden');
 
   const slice = state.filtered.slice(0, state.renderedCount);
-  els.feedList.innerHTML = slice.map((b) => renderCardHtml(b, terms)).join('');
+  els.feedList.innerHTML = slice.map((b, idx) => renderCardHtml(b, terms, idx)).join('');
 
   els.resultsCount.textContent = filteredTotal === total
     ? state.tr.t('resultsShowing', { shown: slice.length, total })
@@ -837,10 +927,10 @@ function openReader(id) {
         </div>
       ` : ''}
 
-      <div class="reader-metrics-strip mono">
-        <span>♥ ${formatNumber(b.metrics?.likes, state.lang)} ${esc(state.tr.t('readerMetricsLikes'))}</span>
-        <span>🔖 ${formatNumber(b.metrics?.bookmarks, state.lang)} ${esc(state.tr.t('readerMetricsBookmarks'))}</span>
-        ${b.metrics?.views ? `<span>👁 ${formatNumber(b.metrics.views, state.lang)} ${esc(state.tr.t('readerMetricsViews'))}</span>` : ''}
+      <div class="reader-metrics-strip tabular-nums">
+        <span class="metric-item">${SVG_HEART}${formatNumber(b.metrics?.likes, state.lang)} ${esc(state.tr.t('readerMetricsLikes'))}</span>
+        <span class="metric-item">${SVG_BOOKMARK}${formatNumber(b.metrics?.bookmarks, state.lang)} ${esc(state.tr.t('readerMetricsBookmarks'))}</span>
+        ${b.metrics?.views ? `<span class="metric-item">${SVG_EYE}${formatNumber(b.metrics.views, state.lang)} ${esc(state.tr.t('readerMetricsViews'))}</span>` : ''}
       </div>
 
       <div class="workspace-box">
@@ -934,6 +1024,7 @@ function openReader(id) {
 }
 
 function closeReader() {
+  closeAllPopovers();
   state.readerId = null;
   els.readerBackdrop.classList.add('hidden');
   els.readerDrawer.classList.add('hidden');
@@ -969,6 +1060,8 @@ function refreshAll(resetPage = true, rerenderFeed = true) {
   computeFiltered();
   renderSidebar();
   renderActiveChips();
+  syncFlagPillsActive();
+  updateMoreFiltersBadge();
   updateDemoBanner();
   updateBulkBar();
   if (rerenderFeed) renderFeed(resetPage);
@@ -987,7 +1080,7 @@ function resetAllFilters() {
   els.searchInput.value = '';
   els.searchClearBtn.classList.add('hidden');
   els.authorInput.value = '';
-  els.quickFlags.querySelectorAll('.flag-pill').forEach((b) => b.classList.remove('active'));
+  document.querySelectorAll('.flag-pill[data-flag]').forEach((b) => b.classList.remove('active'));
   refreshAll(true);
 }
 
@@ -1161,16 +1254,37 @@ function bindEvents() {
     refreshAll(true);
   });
 
-  // Footer controls
-  $('stats-btn').addEventListener('click', () => modals.openStatsModal());
-  $('backup-btn').addEventListener('click', () => modals.openImportExportModal());
-  $('shortcuts-btn').addEventListener('click', () => modals.openShortcutsModal());
+  // Global click-outside handler for popovers
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.popover-anchor')) {
+      closeAllPopovers();
+    }
+  });
+
+  // Footer controls & overflow menu
+  els.sidebarMoreBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePopover(els.sidebarMoreBtn, els.sidebarMoreMenu);
+  });
+  $('stats-btn').addEventListener('click', () => {
+    closeAllPopovers();
+    modals.openStatsModal();
+  });
+  $('backup-btn').addEventListener('click', () => {
+    closeAllPopovers();
+    modals.openImportExportModal();
+  });
+  $('shortcuts-btn').addEventListener('click', () => {
+    closeAllPopovers();
+    modals.openShortcutsModal();
+  });
   $('lang-btn').addEventListener('click', () => {
     state.lang = state.lang === 'pt-BR' ? 'en' : 'pt-BR';
     try { localStorage.setItem('xbh_lang', state.lang); } catch {}
     applyStaticI18n();
     refreshAll(false);
     if (state.readerId) openReader(state.readerId);
+    closeAllPopovers();
   });
   $('theme-btn').addEventListener('click', () => {
     applyTheme(state.theme === 'dark' ? 'light' : 'dark');
@@ -1224,14 +1338,20 @@ function bindEvents() {
     renderFeed(false);
   });
 
-  els.quickFlags.addEventListener('click', (e) => {
+  const handleFlagToggle = (e) => {
     const btn = e.target.closest('[data-flag]');
     if (!btn) return;
     const fl = btn.dataset.flag;
     if (state.filters.flags.has(fl)) state.filters.flags.delete(fl);
     else state.filters.flags.add(fl);
-    btn.classList.toggle('active', state.filters.flags.has(fl));
     refreshAll(true);
+  };
+  els.quickFlags.addEventListener('click', handleFlagToggle);
+  els.extraFlags?.addEventListener('click', handleFlagToggle);
+
+  els.moreFiltersBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePopover(els.moreFiltersBtn, els.moreFiltersPopover);
   });
 
   els.langSelect.addEventListener('change', () => {
@@ -1253,7 +1373,7 @@ function bindEvents() {
     else if (chipKind === 'author') { state.filters.author = ''; els.authorInput.value = ''; }
     else if (chipKind === 'flag') {
       state.filters.flags.delete(chipVal);
-      els.quickFlags.querySelector(`[data-flag="${chipVal}"]`)?.classList.remove('active');
+      document.querySelector(`.flag-pill[data-flag="${chipVal}"]`)?.classList.remove('active');
     } else if (chipKind === 'lang') state.filters.lang = 'all';
     else if (chipKind === 'year') state.filters.year = 'all';
     else if (chipKind === 'query') {
@@ -1410,7 +1530,24 @@ function bindEvents() {
     await mutateState(state.readerId, { archived: !prev.archived });
     closeReader();
   });
+  els.readerMoreBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePopover(els.readerMoreBtn, els.readerMoreMenu);
+  });
+  els.readerCopyLinkBtn?.addEventListener('click', async () => {
+    closeAllPopovers();
+    const b = state.bookmarks.find((x) => x.id === state.readerId);
+    const url = safeHttpUrl(b?.url);
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(state.tr.t('toastLinkCopied'), 'ok');
+    } catch {
+      showToast(url, 'ok');
+    }
+  });
   els.readerUnbookmarkBtn?.addEventListener('click', () => {
+    closeAllPopovers();
     if (HUB_MODE !== 'extension' || !state.readerId) return;
     modals.openRemoveFromXModal([state.readerId]);
   });
@@ -1433,6 +1570,7 @@ function bindEvents() {
     if (e.key === 'Escape') {
       if (!els.lightbox.classList.contains('hidden')) els.lightbox.classList.add('hidden');
       else if (!$('modal-backdrop').classList.contains('hidden')) modals.closeModal();
+      else if (closeAllPopovers()) return;
       else if (state.readerId) closeReader();
       return;
     }
@@ -1445,12 +1583,26 @@ function bindEvents() {
       e.preventDefault();
       modals.openShortcutsModal();
     } else if (state.readerId) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); stepReader(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); stepReader(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); stepReader(-1); }
+      else if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); stepReader(1); }
       else if (e.key === 'r') els.readerReadBtn.click();
       else if (e.key === 'f') els.readerFavBtn.click();
       else if (e.key === 'e') els.readerArchiveBtn.click();
       else if (e.key === 'x') els.readerXLink.click();
+    } else if ($('modal-backdrop').classList.contains('hidden')) {
+      const visibleCount = Math.min(state.filtered.length, state.renderedCount);
+      if (e.key === 'j' && visibleCount > 0) {
+        e.preventDefault();
+        state.focusedIndex = Math.min(visibleCount - 1, state.focusedIndex + 1);
+        updateFeedFocus();
+      } else if (e.key === 'k' && visibleCount > 0) {
+        e.preventDefault();
+        state.focusedIndex = state.focusedIndex <= 0 ? 0 : state.focusedIndex - 1;
+        updateFeedFocus();
+      } else if (e.key === 'Enter' && state.focusedIndex >= 0 && state.filtered[state.focusedIndex]) {
+        e.preventDefault();
+        openReader(state.filtered[state.focusedIndex].id);
+      }
     }
   });
 
