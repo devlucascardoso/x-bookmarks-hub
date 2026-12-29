@@ -31,7 +31,7 @@ const HUB_MODE = document.documentElement.dataset.hubMode || 'web';
 const state = {
   lang: detectDefaultLang(),
   tr: createTranslator(detectDefaultLang()),
-  theme: 'dark',
+  theme: 'light',
   dataSource: HUB_MODE === 'extension' ? 'user' : 'demo',
   demoBannerDismissed: false,
 
@@ -1479,9 +1479,9 @@ function bindEvents() {
 async function boot() {
   try {
     const savedTheme = localStorage.getItem('xbh_theme');
-    applyTheme(savedTheme || 'dark');
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
   } catch {
-    applyTheme('dark');
+    applyTheme('light');
   }
 
   applyStaticI18n();

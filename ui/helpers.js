@@ -178,7 +178,7 @@ export function downloadTextFile(filename, content, mime = 'application/json') {
 
 export function buildMarkdownExport(bookmarks, stateMap, categoryNameFn) {
   const lines = [
-    '# Bookmarks Hub for X — Export',
+    '# verso — Local Bookmarks for X',
     '',
     `_Exported on ${new Date().toISOString().slice(0, 10)} · ${bookmarks.length} bookmarks_`,
     ''

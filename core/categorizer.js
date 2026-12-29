@@ -7,21 +7,39 @@
 export const UNCATEGORIZED_ID = 'uncategorized';
 
 export const CATEGORY_COLOR_PALETTE = [
-  '#60a5fa', // Blue
-  '#a78bfa', // Violet
-  '#34d399', // Emerald
-  '#fbbf24', // Amber
-  '#f472b6', // Pink
-  '#38bdf8', // Sky
-  '#fb923c', // Orange
-  '#94a3b8'  // Slate
+  '#6F8DF2', // Periwinkle
+  '#9B82E8', // Lavender
+  '#4FBFA8', // Sage / Teal
+  '#E3B23C', // Ochre
+  '#E77BA6', // Blush
+  '#6EB56E', // Moss
+  '#F29A4A', // Apricot
+  '#8E8E93'  // Warm Stone
 ];
+
+export const LEGACY_COLOR_MAP = {
+  '#60a5fa': '#6F8DF2',
+  '#a78bfa': '#9B82E8',
+  '#34d399': '#4FBFA8',
+  '#fbbf24': '#E3B23C',
+  '#f472b6': '#E77BA6',
+  '#38bdf8': '#6EB56E',
+  '#fb923c': '#F29A4A',
+  '#94a3b8': '#8E8E93'
+};
+
+export function normalizeCategoryColor(hex) {
+  if (typeof hex !== 'string' || !hex.trim()) return CATEGORY_COLOR_PALETTE[0];
+  const trimmed = hex.trim();
+  const mapped = LEGACY_COLOR_MAP[trimmed.toLowerCase()];
+  return mapped || trimmed;
+}
 
 export const DEFAULT_CATEGORIES = [
   {
     id: 'ai-agents',
     labels: { en: 'AI & Agents', 'pt-BR': 'IA & Agentes' },
-    color: '#a78bfa',
+    color: '#9B82E8',
     domains: ['anthropic.com', 'openai.com', 'huggingface.co', 'arxiv.org', 'deepmind.google', 'ollama.com'],
     keywords: [
       'claude', 'anthropic', 'openai', 'chatgpt', 'gpt-4', 'gpt-5', 'gemini', 'llm', 'llms',
@@ -35,7 +53,7 @@ export const DEFAULT_CATEGORIES = [
   {
     id: 'dev-engineering',
     labels: { en: 'Dev & Engineering', 'pt-BR': 'Dev & Engenharia' },
-    color: '#60a5fa',
+    color: '#6F8DF2',
     domains: ['github.com', 'gist.github.com', 'stackoverflow.com', 'developer.mozilla.org', 'docs.rs', 'nodejs.org'],
     keywords: [
       'typescript', 'javascript', 'node.js', 'nodejs', 'python', 'rust', 'golang', 'java', 'c++',
@@ -50,7 +68,7 @@ export const DEFAULT_CATEGORIES = [
   {
     id: 'frontend-design',
     labels: { en: 'Frontend & UI/UX', 'pt-BR': 'Frontend & UI/UX' },
-    color: '#f472b6',
+    color: '#E77BA6',
     domains: ['figma.com', 'dribbble.com', 'behance.net', 'codepen.io', 'tailwindcss.com', 'ui.shadcn.com'],
     keywords: [
       'css', 'tailwind', 'shadcn', 'radix', 'framer', 'figma', 'ui/ux', 'ux/ui', 'design system',
@@ -63,7 +81,7 @@ export const DEFAULT_CATEGORIES = [
   {
     id: 'tools-repos',
     labels: { en: 'Tools & Resources', 'pt-BR': 'Ferramentas & Recursos' },
-    color: '#34d399',
+    color: '#4FBFA8',
     domains: ['producthunt.com', 'alternativeto.net'],
     keywords: [
       'open source', 'open-source', 'self-hosted', 'self hosted', 'free tool', 'ferramenta',
@@ -75,7 +93,7 @@ export const DEFAULT_CATEGORIES = [
   {
     id: 'product-saas',
     labels: { en: 'Product, SaaS & Growth', 'pt-BR': 'Produto, SaaS & Negócios' },
-    color: '#fbbf24',
+    color: '#E3B23C',
     domains: ['stripe.com', 'indiehackers.com', 'ycombinator.com'],
     keywords: [
       'saas', 'micro-saas', 'microsaas', 'mrr', 'arr', 'churn', 'ltv', 'cac', 'b2b', 'startup',
@@ -87,7 +105,7 @@ export const DEFAULT_CATEGORIES = [
   {
     id: 'career-learning',
     labels: { en: 'Career & Learning', 'pt-BR': 'Carreira & Estudos' },
-    color: '#38bdf8',
+    color: '#6EB56E',
     domains: ['roadmap.sh', 'linkedin.com', 'obsidian.md', 'notion.so'],
     keywords: [
       'career', 'carreira', 'interview', 'entrevista', 'resume', 'curriculo', 'portfolio',
@@ -100,7 +118,7 @@ export const DEFAULT_CATEGORIES = [
   {
     id: 'media-reading',
     labels: { en: 'Media, Essays & Culture', 'pt-BR': 'Mídia, Leituras & Cultura' },
-    color: '#fb923c',
+    color: '#F29A4A',
     domains: ['youtube.com', 'youtu.be', 'substack.com', 'medium.com', 'spotify.com'],
     keywords: [
       'podcast', 'essay', 'newsletter', 'substack', 'storytelling', 'video editing', 'thumbnail',
@@ -112,7 +130,7 @@ export const DEFAULT_CATEGORIES = [
   {
     id: UNCATEGORIZED_ID,
     labels: { en: 'Uncategorized', 'pt-BR': 'Geral / Outros' },
-    color: '#94a3b8',
+    color: '#8E8E93',
     domains: [],
     keywords: [],
     system: true

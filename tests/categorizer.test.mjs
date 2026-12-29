@@ -4,7 +4,10 @@ import {
   UNCATEGORIZED_ID,
   classifyBookmark,
   cloneDefaultCategories,
-  getCategoryDisplayName
+  CATEGORY_COLOR_PALETTE,
+  LEGACY_COLOR_MAP,
+  getCategoryDisplayName,
+  normalizeCategoryColor
 } from '../core/categorizer.js';
 
 test('classifyBookmark matches default dev-first presets with accents and auto-tags', () => {
@@ -60,4 +63,18 @@ test('classifyBookmark safely handles custom categories with special regex symbo
   assert.equal(getCategoryDisplayName(cats.find((c) => c.id === 'cpp-custom'), 'pt-BR'), 'C++ Core');
   assert.equal(getCategoryDisplayName(cats.find((c) => c.id === 'ai-agents'), 'pt-BR'), 'IA & Agentes');
   assert.equal(getCategoryDisplayName(cats.find((c) => c.id === 'ai-agents'), 'en'), 'AI & Agents');
+});
+
+test('normalizeCategoryColor maps all 8 legacy Tailwind hexes to the organic verso palette', () => {
+  for (const [legacy, expected] of Object.entries(LEGACY_COLOR_MAP)) {
+    assert.equal(normalizeCategoryColor(legacy), expected);
+    assert.equal(normalizeCategoryColor(legacy.toUpperCase()), expected);
+    assert.ok(CATEGORY_COLOR_PALETTE.includes(expected));
+  }
+  assert.equal(normalizeCategoryColor('#4FBFA8'), '#4FBFA8');
+  assert.equal(normalizeCategoryColor('#123456'), '#123456');
+  const defaults = cloneDefaultCategories();
+  for (const cat of defaults) {
+    assert.ok(CATEGORY_COLOR_PALETTE.includes(cat.color), `Default category ${cat.id} color ${cat.color} must be in palette`);
+  }
 });

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bookmarks Hub for X</title>
+  <title>verso — Local Bookmarks for X</title>
+  <script src="./ui/theme-init.js"></script>
+  <link rel="stylesheet" href="./ui/tokens.css" />
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
@@ -12,7 +14,7 @@
       <div class="popup-brand">
         <img src="icons/icon-32.png" alt="" width="28" height="28" class="popup-logo" />
         <div>
-          <h1 id="p-title">Bookmarks Hub</h1>
+          <h1 id="p-title">verso</h1>
           <div class="popup-status">
             <span class="status-dot"></span>
             <span id="p-status">Passive capture ready</span>
@@ -38,7 +40,7 @@
     <div class="actions-stack">
       <button id="p-open-hub" class="btn-primary" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-        <span id="p-open-hub-lbl">Open Bookmarks Hub</span>
+        <span id="p-open-hub-lbl">Open library</span>
       </button>
 
       <div class="actions-row">

@@ -32,6 +32,15 @@ test('build-dist produces valid MV3 extension, static Web Demo, and ZIP archive'
   assert.ok(fs.existsSync(path.join(extDir, 'popup.html')));
   assert.ok(fs.existsSync(path.join(extDir, 'core', 'parser.js')));
   assert.ok(fs.existsSync(path.join(extDir, 'ui', 'app.js')));
+  assert.ok(fs.existsSync(path.join(extDir, 'ui', 'tokens.css')));
+  assert.ok(fs.existsSync(path.join(extDir, 'ui', 'theme-init.js')));
+  assert.ok(fs.existsSync(path.join(extDir, 'ui', 'favicon.svg')));
+  for (const w of ['400', '500', '600']) {
+    assert.ok(fs.existsSync(path.join(extDir, 'ui', 'fonts', `geist-${w}.woff2`)));
+    assert.ok(fs.existsSync(path.join(webDir, 'ui', 'fonts', `geist-${w}.woff2`)));
+  }
+  assert.ok(fs.existsSync(path.join(webDir, 'ui', 'tokens.css')));
+  assert.ok(fs.existsSync(path.join(webDir, 'ui', 'theme-init.js')));
   assert.ok(fs.existsSync(path.join(extDir, 'x-delete-queue.js')));
   assert.ok(!fs.existsSync(path.join(webDir, 'x-delete-queue.js')), 'Extension delete queue should not ship in Web Demo');
 

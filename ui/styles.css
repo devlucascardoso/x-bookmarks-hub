@@ -1,64 +1,33 @@
 /* =========================================================
-   Bookmarks Hub — Design System (Dark default + Light theme)
+   verso — UI Stylesheet (Tokens defined in ./tokens.css)
+   Light-first default + Warm Graphite Dark
    ========================================================= */
 
-:root {
-  --bg: #0b0d12;
-  --bg-elevated: #12151e;
-  --bg-card: #141822;
-  --bg-hover: #191e2b;
-  --bg-subtle: #1c2231;
-  --bg-input: #0e1118;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #eef1f8;
-  --text-secondary: #a6b0c3;
-  --text-muted: #6c768a;
-  --accent: #60a5fa;
-  --accent-strong: #3b82f6;
-  --accent-soft: rgba(96, 165, 250, 0.14);
-  --green: #34d399;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.14);
-  --red: #f87171;
-  --red-soft: rgba(248, 113, 113, 0.14);
-  --mark-bg: rgba(251, 191, 36, 0.28);
-  --mark-text: #fef3c7;
-  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-}
-
-[data-theme="light"] {
-  --bg: #f4f6fa;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: #f0f3f9;
-  --bg-subtle: #e9eef7;
-  --bg-input: #f8f9fc;
-  --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.18);
-  --text: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #7a869a;
-  --accent: #2563eb;
-  --accent-strong: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.10);
-  --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.12);
-  --amber: #d97706;
-  --amber-soft: rgba(217, 119, 6, 0.12);
-  --red: #dc2626;
-  --red-soft: rgba(220, 38, 38, 0.10);
-  --mark-bg: rgba(251, 191, 36, 0.42);
-  --mark-text: #0f172a;
-  --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.18);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  /* Semantic bridge aliases to verso tokens (Phase 1 -> refined in Phase 2) */
+  --bg: var(--bg-canvas);
+  --bg-elevated: var(--bg-surface);
+  --bg-card: var(--bg-surface);
+  --bg-hover: var(--bg-fill-1);
+  --bg-subtle: var(--bg-fill-2);
+  --bg-input: var(--bg-fill-1);
+  --border: var(--line-divider);
+  --border-strong: var(--line-border);
+  --text: var(--ink-1);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --accent: var(--accent-bg);
+  --accent-strong: var(--accent-hover);
+  --accent-soft: var(--bg-fill-2);
+  --green: var(--ok-dot);
+  --green-soft: var(--ok-bg);
+  --amber: var(--warn-dot);
+  --amber-soft: var(--warn-bg);
+  --red: var(--bad-dot);
+  --red-soft: var(--bad-bg);
+  --shadow-lg: var(--shadow-md);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -75,8 +44,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--link-ink); text-decoration: none; }
+a:hover { color: var(--link-ink-hover); text-decoration: underline; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 .mono { font-family: var(--font-mono); }
@@ -190,7 +159,7 @@ button { cursor: pointer; }
 }
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--green));
+  background: var(--ink-1);
   border-radius: 99px;
   transition: width 0.25s ease;
 }

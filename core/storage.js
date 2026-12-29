@@ -4,7 +4,7 @@
  * Zero dependencies; handles tens of thousands of bookmarks cleanly without localStorage quota limits.
  */
 
-import { cloneDefaultCategories, UNCATEGORIZED_ID } from './categorizer.js';
+import { cloneDefaultCategories, normalizeCategoryColor, UNCATEGORIZED_ID } from './categorizer.js';
 import { SCHEMA_NAME, SCHEMA_VERSION } from './parser.js';
 
 const DB_NAME = 'x-bookmarks-hub-db';
@@ -289,13 +289,29 @@ export const BookmarksDB = {
   async getCategories() {
     const stored = await this.getMeta('categories', null);
     if (Array.isArray(stored) && stored.length > 0) {
-      const hasFallback = stored.some((c) => c.id === UNCATEGORIZED_ID);
+      let migrated = false;
+      const list = stored.map((c) => {
+        if (!c || typeof c !== 'object') return c;
+        const normalized = normalizeCategoryColor(c.color);
+        if (normalized !== c.color) {
+          migrated = true;
+          return { ...c, color: normalized };
+        }
+        return c;
+      });
+      const hasFallback = list.some((c) => c && c.id === UNCATEGORIZED_ID);
       if (!hasFallback) {
         const defaults = cloneDefaultCategories();
         const fb = defaults.find((c) => c.id === UNCATEGORIZED_ID);
-        if (fb) stored.push(fb);
+        if (fb) {
+          list.push(fb);
+          migrated = true;
+        }
       }
-      return stored;
+      if (migrated) {
+        await this.setMeta('categories', list);
+      }
+      return list;
     }
     const defaults = cloneDefaultCategories();
     await this.setMeta('categories', defaults);
@@ -303,8 +319,9 @@ export const BookmarksDB = {
   },
 
   async saveCategories(categories) {
-    const list = Array.isArray(categories) ? categories : cloneDefaultCategories();
-    const hasFallback = list.some((c) => c.id === UNCATEGORIZED_ID);
+    const raw = Array.isArray(categories) ? categories : cloneDefaultCategories();
+    const list = raw.map((c) => (c && typeof c === 'object' ? { ...c, color: normalizeCategoryColor(c.color) } : c));
+    const hasFallback = list.some((c) => c && c.id === UNCATEGORIZED_ID);
     if (!hasFallback) {
       const defaults = cloneDefaultCategories();
       const fb = defaults.find((c) => c.id === UNCATEGORIZED_ID);

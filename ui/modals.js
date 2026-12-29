@@ -495,7 +495,7 @@ export function createModalControllers(ctx) {
           <label>${esc(tr.t('catColorLabel'))}</label>
           <div id="cat-color-row" class="color-swatch-row">
             ${CATEGORY_COLOR_PALETTE.map((hex) => `
-              <button type="button" class="color-swatch ${hex === selectedColor ? 'is-selected' : ''}"
+              <button type="button" class="color-swatch ${hex.toLowerCase() === String(selectedColor || '').toLowerCase() ? 'is-selected' : ''}"
                 data-color="${safeColor(hex)}" style="background:${safeColor(hex)}" aria-label="${safeColor(hex)}"></button>
             `).join('')}
           </div>

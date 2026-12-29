@@ -1,0 +1,194 @@
+/* =========================================================
+   verso — Design Tokens (Light-first + Warm Graphite Dark)
+   Shared across Hub, Static Web Demo, and Extension Popup
+   ========================================================= */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/geist-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/geist-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/geist-600.woff2") format("woff2");
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Ink (WCAG AA compliant on canvas & surface) */
+  --ink-1: #1D1D1F;
+  --ink-2: #5F5F64;
+  --ink-3: #6E6E73;
+  --ink-placeholder: #86868B;
+  --ink-on-accent: #FFFFFF;
+
+  /* Editorial links (distinct from monochrome primary accent) */
+  --link-ink: #2E5AAC;
+  --link-ink-hover: #1E4288;
+
+  /* Surfaces */
+  --bg-canvas: #F9F9FB;
+  --bg-surface: #FFFFFF;
+  --bg-window: rgba(249, 249, 251, 0.95);
+  --bg-sticky: rgba(255, 255, 255, 0.90);
+  --bg-fill-1: #F5F5F7;
+  --bg-fill-2: #EFEFF3;
+  --bg-fill-3: #E6E6EC;
+  --bg-overlay: rgba(29, 29, 31, 0.38);
+
+  /* Hairlines & elevation */
+  --line-divider: rgba(0, 0, 0, 0.07);
+  --line-border: rgba(0, 0, 0, 0.12);
+  --line-hover: rgba(0, 0, 0, 0.20);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.08);
+
+  /* Primary tactile monochrome accent */
+  --accent-bg: #1D1D1F;
+  --accent-hover: #3A3A3C;
+  --accent-ink: #FFFFFF;
+  --focus-ring: #1D1D1F;
+
+  /* Semantic status */
+  --ok-dot: #2FA866;
+  --ok-bg: #E7F6EE;
+  --ok-ink: #1E7A47;
+  --warn-dot: #E8950C;
+  --warn-bg: #FFF4E2;
+  --warn-ink: #9A5B00;
+  --bad-dot: #D6453D;
+  --bad-bg: #FDECEB;
+  --bad-ink: #B4322A;
+  --bad-border: rgba(214, 69, 61, 0.26);
+
+  /* Search highlight */
+  --mark-bg: #FDECC2;
+  --mark-text: #1D1D1F;
+
+  /* Atmospheric gradient (sRGB fallback; upgraded to oklab below) */
+  --stage-oklab: linear-gradient(125deg, #FBE3D6 0%, #F6D5E4 34%, #E2D8F5 68%, #C9D8F2 100%);
+  --stage-oklab-soft: linear-gradient(125deg, rgba(251, 227, 214, 0.45) 0%, rgba(246, 213, 228, 0.40) 34%, rgba(226, 216, 245, 0.40) 68%, rgba(201, 216, 242, 0.45) 100%);
+
+  /* Typography, radii & motion */
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --dur-hover: 150ms;
+  --dur-drawer: 260ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Ink (Warm Graphite — zero blue-slate) */
+  --ink-1: #F5F5F3;
+  --ink-2: #A6A6A1;
+  --ink-3: #8A8A84;
+  --ink-placeholder: #757570;
+  --ink-on-accent: #141413;
+
+  /* Editorial links */
+  --link-ink: #8EA8F8;
+  --link-ink-hover: #B4C6FA;
+
+  /* Surfaces */
+  --bg-canvas: #111110;
+  --bg-surface: #181817;
+  --bg-window: rgba(20, 20, 19, 0.94);
+  --bg-sticky: rgba(24, 24, 23, 0.88);
+  --bg-fill-1: #20201E;
+  --bg-fill-2: #282825;
+  --bg-fill-3: #32322E;
+  --bg-overlay: rgba(0, 0, 0, 0.62);
+
+  /* Hairlines & elevation */
+  --line-divider: rgba(255, 255, 255, 0.07);
+  --line-border: rgba(255, 255, 255, 0.12);
+  --line-hover: rgba(255, 255, 255, 0.22);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.55);
+
+  /* Primary tactile monochrome accent */
+  --accent-bg: #F5F5F3;
+  --accent-hover: #E2E2DE;
+  --accent-ink: #141413;
+  --focus-ring: #F5F5F3;
+
+  /* Semantic status */
+  --ok-dot: #4CC38A;
+  --ok-bg: rgba(47, 168, 102, 0.14);
+  --ok-ink: #7AD9A8;
+  --warn-dot: #F0A838;
+  --warn-bg: rgba(232, 149, 12, 0.15);
+  --warn-ink: #F5C36E;
+  --bad-dot: #E8655E;
+  --bad-bg: rgba(214, 69, 61, 0.16);
+  --bad-ink: #F39690;
+  --bad-border: rgba(232, 101, 94, 0.30);
+
+  /* Search highlight */
+  --mark-bg: rgba(235, 193, 90, 0.26);
+  --mark-text: #FAF2D6;
+
+  /* Atmospheric gradient (sRGB fallback; upgraded to oklab below) */
+  --stage-oklab: linear-gradient(125deg, #47362E 0%, #442F3A 34%, #363047 68%, #2B3647 100%);
+  --stage-oklab-soft: linear-gradient(125deg, rgba(251, 227, 214, 0.10) 0%, rgba(246, 213, 228, 0.09) 34%, rgba(226, 216, 245, 0.09) 68%, rgba(201, 216, 242, 0.10) 100%);
+}
+
+@supports (background-image: linear-gradient(125deg in oklab, #FBE3D6, #C9D8F2)) {
+  :root,
+  [data-theme="light"] {
+    --stage-oklab: linear-gradient(125deg in oklab, #FBE3D6 0%, #F6D5E4 34%, #E2D8F5 68%, #C9D8F2 100%);
+    --stage-oklab-soft: linear-gradient(125deg in oklab, rgba(251, 227, 214, 0.45) 0%, rgba(246, 213, 228, 0.40) 34%, rgba(226, 216, 245, 0.40) 68%, rgba(201, 216, 242, 0.45) 100%);
+  }
+
+  [data-theme="dark"] {
+    --stage-oklab: linear-gradient(125deg in oklab, #47362E 0%, #442F3A 34%, #363047 68%, #2B3647 100%);
+    --stage-oklab-soft: linear-gradient(125deg in oklab, rgba(251, 227, 214, 0.10) 0%, rgba(246, 213, 228, 0.09) 34%, rgba(226, 216, 245, 0.09) 68%, rgba(201, 216, 242, 0.10) 100%);
+  }
+}
+
+html {
+  font-synthesis: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
